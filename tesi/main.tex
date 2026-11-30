@@ -1160,9 +1160,9 @@ Let's now focus on the double collinear. We write it as
     \Sigma_{\text{RR, 2c}} = -\sum_{(ij)}^{N_p} \braket{\bar{S}_{\mathfrak{mn}}\bar{S}_{\mathfrak{n}}C_{i\mathfrak{m}}C_{j\mathfrak{n}}[dp_{\mathfrak{m}}][dp_{\mathfrak{n}}]\omega^{i\mathfrak{m}, j\mathfrak{n}}\Delta^{(\mathfrak{mn})}\Theta_{\mathfrak{mn}}F_{\text{LM}}(\mathfrak{mn})}
 \end{align}
 
-This is tricky because the collinear operators act also on the phase space of the gluons \(g_\mfm , g_\mfn\). This is not the case for the other contributions, that we should sum together! Unfortunately, this is the price we have to pay if we want to keep the splitting with \(\Sigma^{(2)}_N\), that it's been already computed. To deal with this, we do a little digression, and explain how we parametrize the phase space. 
+This is tricky because the collinear operators act also on the phase space of the gluons \(g_\mfm , g_\mfn\). This is not the case for the other contributions, that we should sum together! Unfortunately, this is the price we have to pay if we want to keep the splitting with \(\Sigma^{(2)}_N\), that it's been already computed. In the end, one finds that this action gives an extra multiplicative factor. To see this, we do a little digression, and explain how we parametrize the phase space. 
 
-It is useful to have two different parametrization for the triple collinear and the double collinear case. We will only consider the latter for now. Write 
+It is useful to have two different parametrization for the triple collinear and the double collinear case. We only need the latter for now. Write 
 
 \begin{align}
     [dp_\mfm][dp_\mfn] = (dE_\mfm E_\mfm ^{1-2\eps})(dE_\mfn E_\mfn ^{1-2\eps})(d\Omega_{\mfm\mfn}^{d-1}), \quad d\Omega_{\mfm\mfn}^{d-1} = [d\Omega_{\mfm}^{d-1}][d\Omega_{\mfn}^{d-1}], \quad [d\Omega_i^{d-1}] = \frac{d\Omega_i^{d-1}}{2(2\pi)^{d-1}} 
@@ -1175,11 +1175,69 @@ In the double collinear limit, the unresolved partons \(\mfm, \mfn\) go collinea
     &p^\mu_\mfm = E_\mfn(t^\mu + \cos\theta_{\mfn j}e^\mu_j +\sin\theta_{\mfn j}b^\mu_\mfn) 
 \end{align}
 
-so one finds exactly the same pattern as the NLO case, with of course two distinct phase spaces. For this reason this parametrization is sometimes called \(\text{NLO}^2\). 
+so one finds exactly the same pattern as the NLO case, with of course two distinct phase spaces. Integrating over the azimuthal angle we easly get 
 
+\begin{align}
+    d\Omega_{\mfm\mfn}^{d-1} = \frac{[\alpha_s]^2}{g_{s, b}^4} \, d\eta_{i\mfn}\eta_{i\mfn}^{-\eps}(1-\eta_{i\mfn})^{-\eps} \, d\eta_{j\mfm}\eta_{j\mfm}^{-\eps}(1-\eta_{j\mfm})^{-\eps}
+\end{align}
 
+With the limit 
 
+\begin{align}
+    C_{i\mfn}C_{j\mfm}d\Omega_{\mfm\mfn}^{d-1} = \frac{[\alpha_s]^2}{g_{s, b}^4} \, d\eta_{i\mfn}\eta_{i\mfn}^{-\eps} \, d\eta_{j\mfm}\eta_{j\mfm}^{-\eps}
+\end{align}
 
+Therefore we get
+
+\begin{align}
+    &\braket{C_{i\mfn}[dg_\mfn]F_{\text{LM}}(\mfn)} \propto \left([\alpha_s] \int_0^1 d\eta_{i\mfn}\eta_{i\mfn}^{-1-\eps}\right)^2 \braket{F_{\text{LM}}} = \frac{[\alpha_s]^2}{\eps^2}\braket{F_{\text{LM}}} \notag \\ 
+    &\braket{C_{i\mfn}F_{\text{LM}}(\mfn)} \propto \left([\alpha_s] \int_0^1 d\eta_{i\mfn}\eta_{i\mfn}^{-1-\eps}(1-\eta_{i\mfn})^{-\eps}\right)^2 \braket{F_{\text{LM}}} = \frac{[\alpha_s]^2}{\eps^2}\frac{\Gamma^4(1-\eps)}{\Gamma^2(1-2\eps)}\braket{F_{\text{LM}}}
+\end{align}
+
+Comparing the two results, we quickly get 
+
+\begin{align}
+    \braket{C_{i\mfn}C_{j\mfm}[dg_\mfn][dg_\mfm]F_{\text{LM}}(\mfm, \mfn)} = \left(\frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)}\right)^2\braket{C_{i\mfn}C_{j\mfm}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+In this short computation, we omitted the energy integrals and other terms that are clearly identical in both cases. This also avoids the complication that the partons \(i, j\)  can be either initial state partons (\(i, j \in [1, 2]\)) or final state partons (\(i, j \in [3, N_p]\)): the result is the same.   
+
+Then, it follows that we can write 
+
+\begin{align}
+    &\Sigma_{\text{RR, 2c}} = \Sigma^{(3)}_N + \Sigma^{\text{fin}, 1}_N, \notag \\
+    &\Sigma^{(3)}_N = -\sum_{(ij)}^{N_p} \braket{\bar{S}_{\mathfrak{mn}}\bar{S}_{\mathfrak{n}}C_{i\mathfrak{m}}C_{j\mathfrak{n}}\omega^{i\mathfrak{m}, j\mathfrak{n}}\Delta^{(\mathfrak{mn})}\Theta_{\mathfrak{mn}}F_{\text{LM}}(\mathfrak{mn})}, \notag \\ 
+    &\Sigma^{\text{fin}, (1)}_N = -\left[\left( \frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)} \right)^2-1  \right]\sum_{(ij)}^{N_p} \braket{\bar{S}_{\mathfrak{mn}}\bar{S}_{\mathfrak{n}}C_{i\mathfrak{m}}C_{j\mathfrak{n}}\omega^{i\mathfrak{m}, j\mathfrak{n}}\Delta^{(\mathfrak{mn})}\Theta_{\mathfrak{mn}}F_{\text{LM}}(\mathfrak{mn})}
+\end{align}
+
+we called the last term \(\Sigma^{\text{fin}, (1)}_N\) as it is the first finite term, with \(N\) resolved gluon. It is finite because the multiplicative factor is a \(o(\eps^2)\) quantity, and the terms in the sum all contain \(\eps^{-2}\) singularities, given by the double collinear limit. 
+
+We can simply the expression a little by making use of the fact that \(C_{i\mfm}C_{j\mfn}w^{i\mfm, j\mfn} = 1\), and also that for gluons emitted by different legs, \(S_{\mfm\mfn}\bar{S}_{\mfn}[\ldots] = 0\). We get 
+
+\begin{align}
+    &\Sigma^{(3)}_N = -\sum_{(ij)}^{N_p} \braket{\bar{S}_{\mathfrak{n}}C_{i\mathfrak{m}}C_{j\mathfrak{n}}\Delta^{(\mathfrak{mn})}\Theta_{\mathfrak{mn}}F_{\text{LM}}(\mathfrak{mn})}, \notag \\ 
+    &\Sigma^{\text{fin}, (1)}_N = -\left[\left( \frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)} \right)^2-1  \right]\sum_{(ij)}^{N_p} \braket{\bar{S}_{\mathfrak{n}}C_{i\mathfrak{m}}C_{j\mathfrak{n}}\Delta^{(\mathfrak{mn})}\Theta_{\mathfrak{mn}}F_{\text{LM}}(\mathfrak{mn})}
+\end{align}
+
+Now we can focus on \(\Sigma_{\text{RR, 1c}}\) the double real single-collinear contribution. It's full expression is given by 
+
+\begin{align}
+    \Sigma_{\text{RR, 1c}} = &\sum_{(ij)}^{N_p}\braket{\bar{S}_{\mfm\mfn}\bar{S}_\mfn [C_{i\mfm}[dp_\mfm] + C_{j\mfn}[dp_\mfn]]w^{\mfm i, \mfn j}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    + &\sum_i^{N_p}\braket{\bar{S}_{\mfm\mfn}\bar{S}_\mfn [C_{i\mfn}\theta^{(a)} +C_{\mfm\mfn}\theta^{(b)} + C_{i\mfm}\theta^{(c)} + C_{\mfm\mfn}\theta^{(d)}][dp_\mfm][dp_\mfn]w^{\mfm i, \mfn j}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+those are called single collinear, because only one collinear limit is applied. This is the most complicated factor, as one gluon goes collinear (either to the partons \(i, j\) or to the other gluon, depending on the phase space sector), while the other is \emph{not} collinear regulated. 
+
+We start by separating the sectors \(b, d\) from the others: 
+
+\begin{align}
+    &\Sigma_{\text{RR, 1c}} = \Sigma^{(a, c, dc)}_{\text{RR, 1c}} + \Sigma^{(b, d)}_{\text{RR, 1c}}, \notag \\ 
+    &\Sigma^{(a, c, dc)}_{\text{RR, 1c}} = \braket{\bar{S}_{\mfm\mfn}\bar{S}_\mfn \left[\sum_{(ij)}^{N_p}(C_{i\mfm} + C_{j\mfn})w^{\mfm i, \mfn j} +\sum_i^{N_p} (C_{i\mfn}\theta^{(a)} + C_{i\mfm}\theta^{(c)})w^{\mfm i, \mfn i}\right][dp_\mfm][dp_\mfn]w^{\mfm i, \mfn j}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    & \quad \quad  = \braket{\bar{S}_\mfn \left[\sum_{(ij)}^{N_p}(C_{i\mfm} + C_{j\mfn})w^{\mfm i, \mfn j} +\sum_i^{N_p} (C_{i\mfn}\theta^{(a)} + C_{i\mfm}\theta^{(c)})w^{\mfm i, \mfn i}\right][dp_\mfm][dp_\mfn]w^{\mfm i, \mfn j}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &\Sigma^{(b, d)}_{\text{RR, 1c}} = \sum_i^{N_p}\braket{\bar{S}_{\mfm\mfn}\bar{S}_\mfn C_{\mfm\mfn}(\theta^{(b)} + \theta^{d})[dp_\mfm][dp_\mfn]w^{\mfm i, \mfn i}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+We continue with \(\Sigma^{(a, c, dc)}_{\text{RR, 1c}}\). First, we want to relabel the gluons in such a way that the collinear operator always acts on the \(\mfm\) one. 
 
 
 
