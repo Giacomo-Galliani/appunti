@@ -1146,7 +1146,7 @@ with
     &\Sigma_{\text{RR}} = \braket{\bar{S}_{\mathfrak{n}}\bar{S}_{\mathfrak{mn}}\Delta^{(\mathfrak{mn})}\theta_{\mathfrak{mn}}F_{\text{LM}}(\mathfrak{mn})}
 \end{align}
 
-We stress that \(\Sigma_{\text{RR}}\) gives contribution to all \(\Sigma_{M}\). As we did for \(pp \to X\), we partition the phase space in 4 different regions, labeled by \(a, b, c, d\). Then we can split 
+We stress that \(\Sigma_{\text{RR}}\) gives contribution to all \(\Sigma_{M}\). As we did for \(pp \to X\), we partition the phase space in 4 different regions, labeled by \(a, b, c, d\). Then we can split \footnote{Top write this we use the relation \(\sum_{i=1}^4 \Omega_i = 1\), with the factors \(\Omega_i\) defined in appendix. It takes a few lines of algebra to check that they are a partition of unity.}
 
 \begin{align}
     \Sigma_{\text{RR}} = \Sigma^{\text{fin}}_{N+2} + \Sigma^{(2)}_N + \Sigma_{\text{RR, 2c}} + \Sigma_{\text{RR, 1c}}
@@ -1237,7 +1237,69 @@ We start by separating the sectors \(b, d\) from the others:
     &\Sigma^{(b, d)}_{\text{RR, 1c}} = \sum_i^{N_p}\braket{\bar{S}_{\mfm\mfn}\bar{S}_\mfn C_{\mfm\mfn}(\theta^{(b)} + \theta^{d})[dp_\mfm][dp_\mfn]w^{\mfm i, \mfn i}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
 \end{align}
 
-We continue with \(\Sigma^{(a, c, dc)}_{\text{RR, 1c}}\). First, we want to relabel the gluons in such a way that the collinear operator always acts on the \(\mfm\) one. 
+We continue with \(\Sigma^{(a, c, dc)}_{\text{RR, 1c}}\). First, we want to relabel the gluons in such a way that the collinear operator always acts on the \(\mfm\) one. This is not difficult as of course \(F_{LM}(\mfm, \mfn) = F_{LM}(\mfn, \mfm)\). We illustrate the procedure for a single term: 
+
+\begin{align}
+    &\sum_{(ij)}^{N_p}\bar{S}_\mfn C_{j\mfn}w^{\mfm i, \mfn j}[dp_\mfn][dp_\mfm]\Delta^{(\mfm\mfn)}\theta_{\mfm\mfn}F_{LM}(\mfm, \mfn) = \notag \\ 
+    &\sum_{(ij)}^{N_p}\bar{S}_\mfm C_{j\mfm}w^{\mfn i, \mfm j}[dp_\mfn][dp_\mfm]\Delta^{(\mfm\mfn)}\theta_{\mfn\mfm}F_{LM}(\mfm, \mfn) = \notag \\ 
+    &\sum_{(ij)}^{N_p}\bar{S}_\mfm C_{i\mfm}w^{\mfm i, \mfn j}[dp_\mfn][dp_\mfm]\Delta^{(\mfm\mfn)}\theta_{\mfn\mfm}F_{LM}(\mfm, \mfn)
+\end{align}
+
+Where in the last line we also swapped \(i, j\) to make the combination with the "right" term straightforward. Notice that the relabelling has changed the argument of the Heaviside's theta function. It is natural to introduce the following soft regulating operator: 
+
+\begin{align}
+    \mathcal{S}(\mfm, \mfn) = \bar{S}_\mfn \theta_{\mfm\mfn} + \bar{S}_\mfm \theta_{\mfn\mfm}
+\end{align}
+
+With this we write 
+
+\begin{align}
+    \Sigma^{(a, c, dc)}_{\text{RR, 1c}} = \braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{(ij)}^{N_p}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}C_{i\mfm}\theta^{(c)}w^{\mfm i, \mfn i} \right][dp_\mfm][dp_\mfn]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+To proceed we need to regulate the collinear singularities that involve the gluon \(\mfn\). Since we have to combine this with other terms where the collinear operator doesn't act on the phase space, and also the sector \(\theta^{(c)}\) is not present, we use tricks similar to what we did previously to write 
+
+\begin{align}
+    \Sigma^{(a, c, dc)}_{\text{RR, 1c}} = \frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)}\braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{(ij)}^{N_p}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}(\eta_{i\mfn}/2)^{-\eps}C_{i\mfm}w^{\mfm i, \mfn i} \right]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+Inserting now the collinear operators for \(\mfn\) we get 
+
+\begin{align}
+    &\Sigma^{(a, c, dc)}_{\text{RR, 1c}} =  \Sigma^{(a, c, dc), 2}_{\text{RR, 1c}} + \Sigma^{(a, c, dc)}_{\text{RR, 1c}}\notag \\  
+    &\Sigma^{(a, c, dc), 1}_{\text{RR, 1c}} = \frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)}\braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{(ij)}^{N_p}\bar{C}_{j\mfn}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}(\eta_{i\mfn}/2)^{-\eps}\bar{C}_{i\mfn}C_{i\mfm}w^{\mfm i, \mfn i} \right]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &\Sigma^{(a, c, dc), 2}_{\text{RR, 1c}} = \frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)}\braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{(ij)}^{N_p}C_{j\mfn}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}(\eta_{i\mfn}/2)^{-\eps}C_{i\mfn}C_{i\mfm}w^{\mfm i, \mfn i} \right]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+In the expression \(\Sigma^{(a, c, dc), 1}_{\text{RR, 1c}}\) we can (and will) drop the terms \(\frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)}\): those are of the form \(1 + o(\eps^2)\), but the rest is at maximum \(o(\eps)\), as it is completely soft regulated and only one gluon can go collinear. Instead, the factor \((\eta_{i\mfn}/2)^{-\eps}\) can produce some finite terms, so it is convenient to write \((\eta_{i\mfn}/2)^{-\eps} = 1 + ((\eta_{i\mfn}/2)^{-\eps} - 1)\), and obtain 
+
+\begin{align}
+    \Sigma^{(a, c, dc), 1}_{\text{RR, 1c}} = \braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{i, j}^{N_p}\bar{C}_{j\mfn}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}[(\eta_{i\mfn}/2)^{-\eps}-1]\bar{C}_{i\mfn}C_{i\mfm}w^{\mfm i, \mfn i} \right]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+Notice that in the first sum now we also include the terms where \(i=j\). As anticipated, the second sum is a finite term. Expanding the soft-regulating operator \(\mathcal{S}\), we can than split the function as 
+
+\begin{align}
+    \Sigma_{\text{RR, 1c}}^{(a, c, dc), 1} = \Sigma_{N+1}^{(2)} + \Sigma^{(4)}_N + \Sigma_{N+1}^{fin, 1} + \Sigma_N^{fin, 2}
+\end{align}
+
+Instead, \(\Sigma^{(a, c, dc), 2}_{\text{RR, 1c}}\) is simpler because both gluons go collinear, and for this reason it contributes only to \(\Sigma_N\). We can quickly separate a finite and divergent part as 
+
+\begin{align}
+    &\Sigma^{(a, c, dc), 2}_{\text{RR, 1c}} = \Sigma_N^{(5)} + \Sigma^{\text{fin}, (3)}_N, \notag \\ 
+    &\Sigma_N^{(5)} = \braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{(ij)}^{N_p}C_{j\mfn}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}(\eta_{i\mfn}/2)^{-\eps}C_{i\mfn}C_{i\mfm}w^{\mfm i, \mfn i} \right]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)}, \notag \\ 
+    &\Sigma^{\text{fin}, (3)}_N = \left(   \frac{\Gamma(1-2\eps)}{\Gamma^2(1-\eps)} -1\right)\braket{\mathcal{S}(\mfm, \mfn)\left[ \sum_{(ij)}^{N_p}C_{j\mfn}C_{i\mfm}w^{\mfm i, \mfn j} + \sum_i^{N_p}(\eta_{i\mfn}/2)^{-\eps}C_{i\mfn}C_{i\mfm}w^{\mfm i, \mfn i} \right]\Delta^{(\mfm\mfn)}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+Now we need to take a look at \(\Sigma_{\text{RR, 1c}}^{bd}\). Under a relabelling \(\mfm \to \mfn\), \(\theta^{(b)} \to \theta^{(d)}\), so we can simplify the expression as 
+
+\begin{align}
+    \Sigma^{(b, d)}_{\text{RR, 1c}} &= \sum_i^{N_p}\braket{\bar{S}_{\mfm\mfn}\bar{S}_\mfn C_{\mfm\mfn}\theta^{(b)}[dp_\mfm][dp_\mfn]w^{i\mfm, i\mfn}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} + \notag \\ 
+    &\quad \braket{\bar{S}_{\mfn\mfm}\bar{S}_\mfm C_{\mfn\mfm}\theta^{(b)}[dp_\mfm][dp_\mfn]w^{i\mfm, i\mfn}\Delta^{(\mfm\mfn)\Theta_{\mfn\mfm}}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &= \sum_i^{N_p}\braket{\bar{S}_{\mfm\mfn}\mathcal{S}(\mfm, \mfn) C_{\mfm\mfn}\theta^{(b)}[dp_\mfm][dp_\mfn]w^{i\mfm, i\mfn}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+As before, we need to deal with the sector \(\theta^{(b)}\), and also the action of \(C_{\mfm\mfn}\) on the double unresolved phase space \([dp_\mfn][dp_\mfm]\). To compute the action, consider the phase space parametrization: 
 
 
 
