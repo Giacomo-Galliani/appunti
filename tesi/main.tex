@@ -1299,7 +1299,30 @@ Now we need to take a look at \(\Sigma_{\text{RR, 1c}}^{bd}\). Under a relabelli
     &= \sum_i^{N_p}\braket{\bar{S}_{\mfm\mfn}\mathcal{S}(\mfm, \mfn) C_{\mfm\mfn}\theta^{(b)}[dp_\mfm][dp_\mfn]w^{i\mfm, i\mfn}\Delta^{(\mfm\mfn)}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
 \end{align}
 
-As before, we need to deal with the sector \(\theta^{(b)}\), and also the action of \(C_{\mfm\mfn}\) on the double unresolved phase space \([dp_\mfn][dp_\mfm]\). To compute the action, consider the phase space parametrization: 
+As before, we need to deal with the sector \(\theta^{(b)}\), and also the action of \(C_{\mfm\mfn}\) on the double unresolved phase space \([dp_\mfn][dp_\mfm]\). To compute the action, one needs the triple-collinear phase space parametrization. The details ot the costruction are technical, and can be found in ??. The limit is found to be 
+
+\begin{align}
+    C_{\mfm\mfn} [d\Omega_{\mfm}^{(d-1)}][d\Omega_{\mfn}^{(d-1)}]\theta^{(b)}w^{\mfm i, \mfn i}F_{\text{LM}}(\mfm, \mfn) = \notag \\ 
+    \left[ \frac{1}{8\pi^2}\frac{(4\pi)^\eps}{\Gamma(1-\eps)} \right]N_\eps^{(b, d)} w_{\mfm \parallel \mfn}^{\mfm i, \mfn i} \eta_{i [\mfm\mfn]}^{-\eps}(1-\eta_{i[\mfm\mfn]})^{\eps}[d\Omega_{[\mfm\mfn]}^{(d-1)}]\left[ \rho_{\mfm\mfn}\frac{dx_4}{x_4^{1+2\eps}}\frac{[d\Omega_a^{(d-3)}]}{[\Omega^{(d-3)}]} d\Lambda\right]C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)
+\end{align}
+
+With \([\mfm\mfn]\) the clustered gluon, of momentum \(p_{[\mfm\mfn]} = p_\mfm + p_\mfn\). The action of \(C_{\mfm\mfn}\) on \(F_{\text{LM}(\mfm, \mfn)}\) is known, 
+
+\begin{align}
+    C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn) = \frac{g^2_{s, b}}{E_\mfm E_\mfn \rho_{\mfm\mfn}}\left[ P_{gg}^{(0)}(z)F_{\text{LM}}([\mfm\mfn]) + P_{gg}^\perp(z)k^\mu_{\perp, (b)}k^\nu_{\perp, (b)}F_{\text{LM}, \mu\nu}([\mfm\mfn]) \right]
+\end{align}
+
+Thus, we can integrate easly the first term over \(dx_4, d\Omega_a^{(d-3)}, d\Lambda\). The second term is tricky because the vectors \(k_{\perp, (b)}^\mu\) depend on the variables. Again, see ?? for the details. As a result of the integral we get 
+
+\begin{align}
+    \Sigma^{(b, d)}_{\text{RR, 1c}} = -\sum_i^{N_p}\frac{[\alpha_s]}{2\eps}N_{\eps}^{(b, d)}
+    \braket{
+    \begin{aligned}
+    &\int_0^{E_{\max}}\frac{dE_\mfm}{E_\mfm^{2\eps-1}}\frac{dE_{\mfn}}{E_{\mfn}^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}] \sigma^{-\eps}_{i[\mfm\mfn]}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}\bar{S}_{\mfm\mfn}(I-2S_\mfn \Theta_{\mfn\mfm})\Delta^{([\mfm\mfn])}\frac{1}{E_\mfm E_\mfn} \notag \\ 
+    &\left[ P_{gg}(z)F_{\text{LM}}([\mfm\mfn]) + \eps \left(P^\perp_{gg}(z)(r^\mu_{i, (b)}r^\nu_{i, (b)}+g^{\mu\nu}) - P_{gg}^{\perp, r}(z)g^{\mu\nu}  \right)F_{\text{LM}, \mu\nu}([\mfm\mfn]) \right]
+    \end{aligned} }
+\end{align}
+
 
 
 
