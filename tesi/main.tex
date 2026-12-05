@@ -1323,8 +1323,81 @@ Thus, we can integrate easly the first term over \(dx_4, d\Omega_a^{(d-3)}, d\La
     \end{aligned} }
 \end{align}
 
+where we introduced \(z = \frac{E_\mfm}{E_\mfm + E_\mfn}\), \(\sigma_{ij} = \frac{\eta_{ij}}{1-\eta_{ij}}\), and also the four vector \(r_{i, (b)}\) that describes spin correlation. It's natural to split 
 
+\begin{align}
+    \Sigma^{(b, d)}_{\text{RR, 1c}} = \Sigma^{(b, d), sa}_{\text{RR, 1c}} + \Sigma^{(b, d), sc}_{\text{RR, 1c}} 
+\end{align}
 
+i.e. a spin averaged contribution, and a spin correlated contribution. The most rich one in terms of the poles is the former, as the latter is multiplied by a factor \(\eps\). Their Laurent expansion start from \(\eps^{-2}\) and \(\eps^{-1}\).   
+
+We consider for this reason \(\Sigma^{(b, d), sa}_{\text{RR, 1c}}\), that reads 
+
+\begin{align}
+    \Sigma^{(b, d)}_{\text{RR, 1c}} = -\sum_i^{N_p}\frac{[\alpha_s]}{2\eps}N_{\eps}^{(b, d)}\braket{\int_0^{E_{\max}}\frac{dE_\mfm}{E_\mfm^{2\eps-1}}\frac{dE_{\mfn}}{E_{\mfn}^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}] \sigma^{-\eps}_{i[\mfm\mfn]}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}\bar{S}_{\mfm\mfn}(I-2S_\mfn \Theta_{\mfn\mfm})\Delta^{([\mfm\mfn])}\frac{1}{E_\mfm E_\mfn}P_{gg}(z)F_{\text{LM}}([\mfm\mfn])}
+\end{align}
+
+We make use of the fact that 
+
+\begin{align}
+    &-\frac{[\alpha_s]}{2\eps}N_\eps^{(b, d)}\frac{1}{E_\mfm E_\mfn}P_{gg}(z)F_{\text{LM}}([\mfm\mfn]) = \frac{N_{\mfm \parallel \mfn}(\eps)}{2}\int [d\Omega^{(d-1)}_\mfn]C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn), \notag \\
+    &N_{\mfm \parallel \mfn}(\eps) = 2^{2\eps}\frac{\Gamma(1-2\eps)\Gamma(1+2\eps)}{\Gamma(1-\eps)\Gamma(1+\eps)} 
+\end{align}
+
+So that we can write 
+
+\begin{align}
+    \Sigma^{(b, d), sa}_{\text{RR, 1c}} = \frac{N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_0^{E_{\max}} \frac{dE_\mfm}{E_\mfm^{2\eps-1}}\frac{dE_\mfn}{E_\mfn^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}\bar{S}_{\mfm\mfn}(I-2S_\mfn \Theta_{\mfm\mfn})\Delta^{([\mfm\mfn])}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} 
+\end{align}
+
+The action of \(S_\mfm\), \(S_{\mfm\mfn}\) on \(C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)\) is not too complicated: first \(S_{\mfm\mfn}\ = S_{[\mfm\mfn]}\), so that we can think that the double soft limit is the limit where the clustered gluon \([\mfm\mfn]\) goes soft. Also, \(S_\mfm\) on \([\mfm\mfn]\) gives \(\mfn\). Using this, we can move \(S_\mfn\) to the left as follows: 
+
+\begin{align}
+    \Sigma^{(b, d), sa}_{\text{RR, 1c}} = &\frac{N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_0^{E_{\max}} \frac{dE_\mfm}{E_\mfm^{2\eps-1}}\frac{dE_\mfn}{E_\mfn^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}\bar{S}_{\mfm\mfn}\Delta^{([\mfm\mfn])}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &-N_{\mfm \parallel \mfn}(\eps)\sum_i^{N_p}\braket{\int_0^{E_{\max}} \frac{dE_\mfm}{E_\mfm^{2\eps-1}}\frac{dE_\mfn}{E_\mfn^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\bar{S}_{\mfm}S_\mfn\sigma_{i\mfm}^{-\eps}w^{\mfm i, \mfn i} \Theta_{\mfm\mfn}\Delta^{(\mfm)}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+First focus on the first term. Since \(E_\mfm, E_\mfn \in [0, E_{\max}]\), it follows that \(E_{[\mfm\mfn]} \in [0, 2E_{\max}]\). The two regions corrisponding to \(E_{\mfm\mfn} \in [0, E_{\max}], \, E_{\mfm\mfn} \in [E_{\max}, 2E_{\max}]\) are very distinct. Recall that \(E_{\max}\) is above the maximum energy that a parton involved in a process can carry, so in this region, \(F_{\text{LM}}([\mfm\mfn]) =0\). The region is however still important as it has a non-zero soft limit, that plays a fundamental role in pole cancellation. We split 
+
+\begin{align}
+    \Sigma^{(b, d), sa}_{\text{RR, 1c}} = \Sigma^{(b, d), sa, I}_{\text{RR, 1c}} + \Sigma^{(b, d), sa, II}_{\text{RR, 1c}}
+\end{align}
+
+where the latter is the unphysical region, and the other the remaining "physical" terms. We continue
+
+\begin{align}
+    \Sigma^{(b, d), sa, I}_{\text{RR, 1c}} = \frac{N_{\mfn \parallel \mfm}(\eps)}{2}\sum_i^{N_p}\braket{\bar{S}_\mfm(I-2S_\mfn \theta_{\mfm\mfn})\sigma^{-\eps}_{i\mfm}\Delta^{(\mfm)}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+Where in the first term, we renamed \([\mfm\mfn] \to \mfm\). The divergences when \(\mfm\) goes collinear to \(i\) have not yet been regulated. We do this now. When inserting \(I = \bar{C}_{i\mfm} + C_{i\mfm}\), the term proportional to \(C_{i\mfm}C_{\mfm \mfn}\) has \(N\) resolved partons in the final state and its Laurent series starts at \(o(\eps^{-2})\), while the term \(\propto \bar{C}_{i\mfm}C_{\mfm\mfn}\) has \(N+1\) resolved partons in the final state, with its Laurent expansion starting at \(o(\eps^{-1})\). We then write 
+
+\begin{align}
+    &\Sigma^{(b, d), sa, I}_{\text{RR, 1c}} = \Sigma^{(6)}_N + \Sigma_{N+1}^{(3)} + \Sigma_{N+1}^{(2), \text{fin}} \notag \\ 
+    &\Sigma^{(6)}_N = \frac{N_{\mfn \parallel \mfm}(\eps)}{2}\sum_i^{N_p}\braket{\bar{S}_\mfm(I-2S_\mfn \theta_{\mfm\mfn})\sigma^{-\eps}_{i\mfm}\Delta^{(\mfm)}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}C_{i\mfm}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &\Sigma_{N+1}^{(3)} = \frac{1}{2}\sum_i^{N_p}\braket{\bar{S}_\mfm(I-2S_\mfn \theta_{\mfm\mfn})\Delta^{(\mfm)}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}\bar{C}_{i\mfm}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &\Sigma_{N+1}^{(2), \text{fin}} = \frac{1}{2}\sum_i^{N_p}\braket{\bar{S}_\mfm(I-2S_\mfn \theta_{\mfm\mfn})\left(N_{\mfn \parallel \mfm}(\eps)\sigma^{-\eps}_{i\mfm} - 1\right)\Delta^{(\mfm)}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}\bar{C}_{i\mfm}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+It is also possible to replace in the \(\bar{C}_{i\mfm}C_{\mfm\mfn}\) terms the NNLO partitions with the NLO ones (\(w^{i\mfm, i \mfn} \to w^{\mfm i}\)). Remember also that \(\bar{S}_\mfm \bar{C}_{i\mfm} = \mathcal{O}^{(i)}_{\text{NLO}}\), and \(\sum_i \mathcal{O}^{(i)}_{\text{NLO}}w^{i\mfm} = \mathcal{O}_{\text{NLO}}\). Using this relations, we find 
+
+\begin{align}
+    &\Sigma_{N+1}^{(3)} = \frac{1}{2}\braket{\mathcal{O}_{\text{NLO}}(I-2S_\mfn \theta_{\mfm\mfn})\Delta^{(\mfm)}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} \notag \\ 
+    &\Sigma_{N+1}^{(2), \text{fin}} = \frac{1}{2}\sum_i^{N_p}\braket{(I-2S_\mfn \theta_{\mfm\mfn})\mathcal{O}^{(i)}_{\text{NLO}}\left(N_{\mfn \parallel \mfm}(\eps)\sigma^{-\eps}_{i\mfm} - 1\right)\Delta^{(\mfm)}w^{\mfm i, \mfn i}_{\mfm \parallel \mfn}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+Lastly, we take a look at \(\Sigma^{(b, d), sa, II}_{\text{RR, 1c}}\). Its expression is given by 
+
+\begin{align}
+    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = \frac{N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_0^{E_{\max}} \frac{dE_\mfm}{E_\mfm^{2\eps-1}}\frac{dE_\mfn}{E_\mfn^{2\eps-1}}\Theta(E_\mfm + E_\mfn - E_{\max})[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}\bar{S}_{\mfm\mfn}\Delta^{([\mfm\mfn])}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+As mentioned before, if we don't take the soft limit the all thing is zero. So we can use \(\bar{S}_{[\mfm\mfn]} = -S_{[\mfm\mfn]}\). Since we have to take the collinear limit, it's useful to change the variables to \(E_{[\mfm\mfn]}\) and \(z = \frac{E_\mfm}{E_\mfm + E_\mfn}\). The inverse relations are \(E_\mfm = zE_{[\mfm\mfn]}, \, E_\mfn = (1-z)E_{[\mfm\mfn]}\), and it follows that \(dE_\mfm dE_\mfn = E_{\mfm\mfn}dE_{[\mfm\mfn]}dz\). We obtain:  
+
+\begin{align}
+    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = \frac{N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_{E_{\max}}^{2E_{\max}} \frac{dE_{[\mfm\mfn]}}{E_{[\mfm\mfn]}^{4\eps-1}} \int_0^1 \frac{dz}{z^{2\eps-1}(1-z)^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}\bar{S}_{\mfm\mfn}\Delta^{([\mfm\mfn])}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+Now use the universal formula for final state collinear emission, and perform the angular integral: 
 
 \end{document}
 
