@@ -601,7 +601,7 @@ Let's show this explicitly. First, we write the full partonic real cross section
 Now we want to combine this with the virtual corrections, that are universal, and can be expressed through Catani's formula: 
 
 
-\chapter{NNLO QCD corrections}
+\chapter{NNLO QCD corrections (color singlet)}
 
 \section{\(pp \to X\), double real corrections}
 
@@ -1077,7 +1077,7 @@ To start, notice that \(r^2 = 0, r\cdot p_4 =0\). This means that \(r^\mu\) is a
 
 
 
-\section{\(pp \to X +Nj\), double real emission}
+\chapter{NNLO corrections to \(pp \to X +Nj\)}
 
 As before, we separate the partonic cross section at NNLO as 
 
@@ -1086,6 +1086,8 @@ As before, we separate the partonic cross section at NNLO as
 \end{align}
 
 this four contribution refer to the double virtual, real-virtual, double real and pdfs counterterms. At NNLO the number of terms is much bigger than the NLO, but in principle the logic of the computation is the same. As in the color singlet case, the only change is the partion of the phase space, that prevents the collinear limits to overlap. 
+
+\section{double-real emission}
 
 As before, the real-virtual and double-real emission matrix elements are divergent in the limit where one of the gluons goes unresolved (soft, collinear, or both). To identify the potentially unresolved gluons, we use the damping functions \(\Delta^{(i)}, \, \Delta^{(ij)}\). Then, much like the NLO computation, we use the symmetry of the external gluons to write 
 
@@ -1394,10 +1396,134 @@ Lastly, we take a look at \(\Sigma^{(b, d), sa, II}_{\text{RR, 1c}}\). Its expre
 As mentioned before, if we don't take the soft limit the all thing is zero. So we can use \(\bar{S}_{[\mfm\mfn]} = -S_{[\mfm\mfn]}\). Since we have to take the collinear limit, it's useful to change the variables to \(E_{[\mfm\mfn]}\) and \(z = \frac{E_\mfm}{E_\mfm + E_\mfn}\). The inverse relations are \(E_\mfm = zE_{[\mfm\mfn]}, \, E_\mfn = (1-z)E_{[\mfm\mfn]}\), and it follows that \(dE_\mfm dE_\mfn = E_{\mfm\mfn}dE_{[\mfm\mfn]}dz\). We obtain:  
 
 \begin{align}
-    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = \frac{N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_{E_{\max}}^{2E_{\max}} \frac{dE_{[\mfm\mfn]}}{E_{[\mfm\mfn]}^{4\eps-1}} \int_0^1 \frac{dz}{z^{2\eps-1}(1-z)^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}\bar{S}_{\mfm\mfn}\Delta^{([\mfm\mfn])}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = \frac{N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_{E_{\max}}^{2E_{\max}} \frac{dE_{[\mfm\mfn]}}{E_{[\mfm\mfn]}^{4\eps-3}} \int_0^1 \frac{dz}{z^{2\eps-1}(1-z)^{2\eps-1}}[d\Omega^{(d-1)}_{[\mfm\mfn]}][d\Omega^{(d-1)}_{\mfn}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}S_{[\mfm\mfn]}C_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
 \end{align}
 
 Now use the universal formula for final state collinear emission, and perform the angular integral: 
+
+\begin{align}
+    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = \frac{g_{s, b}^2 N_{\mfm \parallel \mfn}(\eps)}{2}\sum_i^{N_p}\braket{\int_{E_{\max}}^{2E_{\max}} \frac{dE_{[\mfm\mfn]}}{E_{[\mfm\mfn]}^{4\eps-1}} \int_0^1 \frac{dz}{z^{2\eps}(1-z)^{2\eps}}[d\Omega^{(d-1)}_{[\mfm\mfn]}]\frac{[d\Omega^{(d-1)}_{\mfn}]}{\rho_{\mfm\mfn}}\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}S_{[\mfm\mfn]}P_{gg}(z)F_{\text{LM}}([\mfm\mfn])}
+\end{align}
+
+We have found our usual angular integral 
+
+\begin{align}
+    g^2_{s, b}\int \frac{[d\Omega_\mfn^{(d-1)}]}{\rho_{\mfm\mfn}} = 2^{-2\eps}[\alpha_s]\mu^{2\eps}\int_0^1 \eta_{\mfm\mfn}^{-1-\eps}(1-\eta_{\mfm\mfn})^{-\eps}d\eta_{\mfm\mfn} = -2^{-2\eps}\frac{[\alpha_s]}{\eps}\frac{\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}
+\end{align}
+
+So we get 
+
+\begin{align}
+    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = -\frac{[\alpha_s] \mu^{2\eps}N_{\eps}^{(b, d)}}{2\eps}\sum_i^{N_p}\braket{\int_{E_{\max}}^{2E_{\max}} \frac{dE_{[\mfm\mfn]}}{E_{[\mfm\mfn]}^{4\eps-1}} \int_0^1 \frac{dz P_{gg}(z)}{z^{2\eps}(1-z)^{2\eps}}[d\Omega^{(d-1)}_{[\mfm\mfn]}]\sigma_{i[\mfm\mfn]}^{-\eps}w^{\mfm i, \mfn i}S_{[\mfm\mfn]}F_{\text{LM}}([\mfm\mfn])}
+\end{align}
+
+Of course, the action of \(S_{[\mfm\mfn]}\) on \(F_{\text{LM}}([\mfm\mfn])\) is the standard soft limit, given by Catani's formula: 
+
+\begin{align}
+    S_{[\mfm\mfn]}F_{\text{LM}}([\mfm\mfn]) = \frac{[\alpha_s]\mu^{2\eps}}{[\Omega^{(d-2)}]} \sum_{(k \ell)}^{N_p} \frac{\rho_{k\ell}}{\rho_{k[\mfm\mfn]}\rho_{\ell [\mfm\mfn]}}\frac{\vec{T}_k \cdot \vec{T}_\ell}{E^2_{[\mfm\mfn]}}F_{\text{LM}}
+\end{align}
+
+So we get 
+
+\begin{align}
+    &\Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = -\frac{[\alpha_s]^2 (E_{\max}/\mu)^{-4\eps}\delta^{sa}_g(\eps)}{\eps} \sum_i^{N_p} \sum_{(k\ell)}^{N_p} \int \frac{d\Omega^{(d-1)}_{[\mfm\mfn]}}{[\Omega^{(d-2)}]}\braket{\sigma_{i[\mfm\mfn]}^{-\eps} w^{i\mfm, i\mfn}_{\mfm \parallel \mfn}\frac{\rho_{k\ell}}{\rho_{k [\mfm\mfn]}\rho_{\ell [\mfm\mfn]}} (\vec{T}_k \cdot \vec{T}_\ell)F_{\text{LM}}}, \notag \\ 
+    &\delta^{sa}_g(\eps) = \frac{N_\eps^{(b, d)}E_{\max}^{4\eps}}{2}\int_{E_{\max}}^{2E_{\max}} \frac{dE_{\mfm\mfn}}{E_{\mfm\mfn}^{4\eps+1}}\int dz P_{gg}(z)[z(1-z)]^{-2\eps}
+\end{align}
+
+The angular integral is fairly complicated. At the end one can write 
+
+\begin{align}
+    \Sigma^{(b, d), sa, II}_{\text{RR, 1c}} = \Sigma^{sa}_N + \Sigma^{\text{sa, fin}}_N
+\end{align}
+
+\section{Virtual corrections}
+
+We now consider virtual corrections relevant to the NNLO computation. First we consider the double virtual, that we previously denoted \(\braket{F_{\text{VV}}}\). The loop expansion to the process \(1_a + 2_b \to X + Ng\) is given by 
+ 
+\begin{align}
+    \ket{\mathcal{M}}_c = \ket{\mathcal{M}_0}_c + \frac{\alpha_s(\mu)}{2\pi}\ket{\mathcal{M}_1}_c + \left( \frac{\alpha_s(\mu)}{2\pi} \right)^2 \ket{\mathcal{M}_2}_c + o(\alpha_s^3)
+\end{align}
+
+In the amplitude squared, NNLO correction corrispond to the \(o(\alpha_s^2)\) terms, so \(\braket{\mathcal{M}_0 | \mathcal{M}_2} + \braket{\mathcal{M}_2 | \mathcal{M}_0} + \braket{\mathcal{M}_1 | \mathcal{M}_1}\). As we did for NLO, we write the corrections in terms of amplitudes with fewer loops, with some \(\eps\) depedent operators acting on them. In detail we write 
+
+\begin{align}
+    &\ket{\mathcal{M}_1} = I_1(\eps)\ket{\mathcal{M}_0} + \ket{\mathcal{M}_1^{\text{fin}}} \notag \\ 
+    &\ket{\mathcal{M}_2} = I_1(\eps)\ket{\mathcal{M}_1} + I_2(\eps)\ket{\mathcal{M}_0} + \ket{\mathcal{M}_2^{\text{fin}}} 
+\end{align}
+
+with 
+
+\begin{align}
+    &I_1(\eps) = \frac{1}{2}\frac{e^{\gamma_E \eps}}{\Gamma(1-\eps)}\sum_{(ij)}^{N_p}\frac{\mathcal{V}_i^{\text{sing}}(\eps)}{\vec{T}_i^2}(\vec{T}_i \cdot \vec{T}_j)\left( \frac{\mu^2}{2 p_i \cdot p_j} \right)^{\eps} e^{i\pi \lambda_{ij}\eps}, \quad \mathcal{V}_i^{\text{sing}} = \frac{\vec{T}_i^2}{\eps^2} + \frac{\gamma_i}{\eps} \notag \\ 
+    &I_2(\eps) = -\frac{1}{2}I_1(\eps)\left( I_1(\eps) + \frac{2\beta_0}{\eps} \right) + c_\eps\left( \frac{\beta_0}{\eps} + K \right)I_1(2\eps) + \mathcal{H}_2, \notag \\ 
+    &K = \left( \frac{67}{18} - \frac{\pi^2}{6} \right)C_A - \frac{10}{9}T_R n_f, \quad c_\eps = \frac{e^{-\eps \gamma_E}\Gamma(1-2\eps)}{\Gamma(1-\eps)}, \quad \mathcal{H}_2(\eps) = \mathcal{H}_{2, tc}(\eps) + \mathcal{H}_{2, cd}(\eps)
+\end{align}
+
+The function \(\mathcal{H}_2(\eps)\) contains only \(o(\eps^{-1})\) poles, and we split it in a triple color-correlated term, and a color diagonal. Their expression are known. Substituting this expressions for our relevant terms we get 
+
+\begin{align}
+    \braket{\mathcal{M} | \mathcal{M}}_{\alpha_s} = \ldots 
+\end{align}
+
+In the last terms, the operator \(I_V(\eps)\) that we defined for the NLO computation is naturally emergent. Instead, in the first terms we use the trick 
+
+\begin{align}
+    \frac{1}{2}\bar{I}^2_1(\eps) + \frac{1}{2}(\bar{I}^\dagger(\eps))^2 + \bar{I}_1^\dagger (\eps)\bar{I}_1(\eps) = \frac{1}{2}I_V^2(\eps) -\frac{1}{2}[\bar{I}_1, \bar{I}_1^\dagger]
+\end{align}
+
+The double virtual corrections that contribute to \(\Sigma^{(1)}_N\) are thus given by 
+
+\begin{align}
+    \braket{F_{VV}} = &[\alpha_s]^2 \braket{\left[\frac{I^2_V(\eps)}{2} - \frac{\Gamma(1-\eps)}{e^{\eps\gamma_E}}\left( \frac{\beta_0}{\eps}I_V(\eps) - \left( \frac{\beta_0}{\eps} + K \right)I_V(2\eps) \right)\right] \cdot F_{\text{LM}}} \notag \\ 
+    &+[\alpha_s]^2 \braket{\left[ -\frac{1}{2}[\bar{I}_1(\eps), \bar{I}_1^\dagger(\eps)] + \mathcal{H}_{2,tc} + \mathcal{H}_{2,tc}^\dagger + \mathcal{H}_{2,cd} + \mathcal{H}_{2,cd}^{\dagger} \right] \cdot F_{\text{LM}}} \notag \\ 
+    &+[\alpha_s]\braket{I_V(\eps)\cdot F_{\text{LV}}^{\text{fin}}} + \braket{F_{\text{LV}^2}^{\text{fin}}} + \braket{F_{\text{VV}}^{\text{fin}}}
+\end{align}
+
+Next we consider the double-soft limit of the dobule real emission, that contributes to \(\Sigma^{(1)}_N\) and it's given by 
+
+\begin{align}
+    \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}
+\end{align}
+
+This has been already computed, and can be split as 
+
+\begin{align}
+    \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} = \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}_{T^2} + \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}_{T^4}
+\end{align}
+
+The subscrpit indicate that the first is double color correlated while the second is quartic. The latter has a simple form: 
+
+\begin{align}
+    \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}_{T^4} &= 2g^4_{s, b} \sum_{(ij), (k\ell)}^{N_p}\braket{\int [dp_\mfm][dp_\mfn] \Theta(E_\mfm - E_\mfn) S_{ij}(p_\mfm)S_{k\ell}(p_\mfn) \left\{ \vec{T}_i\cdot \vec{T}_j, \vec{T}_k\cdot \vec{T}_\ell \right\}\cdot F_{\text{LM}}} \notag \\
+    &= \frac{[\alpha_s]^2}{2}\braket{I_S^2(\eps) \cdot F_{\text{LM}}}
+\end{align}
+
+After some work, one also can write the poles of the double color correlated contribution, in a organized way: 
+
+\begin{align}
+    &\braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}_{T^2} = [\alpha_s]^2 \left[ \frac{C_A}{\eps^2}c_1(\eps) + \frac{\beta_0}{\eps}c_2(\eps) + \beta_0 c_3(\eps) \right]\braket{\tilde{I}_S(2\eps)\cdot F_{\text{LM}}} + \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}_{T^2}^{\text{fin}}, \notag \\ 
+    &\tilde{I}_S(2\eps) = -\frac{(2E_{\max}/\mu)^{-4\eps}}{(2\eps)^2}\sum_{(ij)}^{N_p} \eta_{ij}^{-2\eps}\tilde{K}_{ij}(\eps) (\vec{T}_i \cdot \vec{T}_j), \quad \tilde{K}_{ij}(\eps) = \frac{\Gamma^2(1-2\eps)}{\Gamma(1-2\eps)}\eta_{ij}^{1+3\eps} \,_2  F_1(1+\eps, 1+\eps, 1-\eps, 1-\eta_{ij})
+\end{align}
+
+The function \(c_i(\eps)\) are polynomials in \(\eps\). Using the properties of the hypergeometric gamma function, it is possible to show that \(\tilde{K}_{ij}(\eps) = K_{ij}(2\eps) + o(\eps^3) \implies \tilde{I}_S(2\eps) = I_S(2\eps) + o(\eps)\). This is a key observation to prove the pole cancellation. The entire soft limit reads then 
+
+\begin{align}
+    \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)} = [\alpha_s]^2 \braket{\left[\frac{I_S^2(\eps)}{2} + \left( \frac{C_A}{\eps^2}c_1(\eps) + \frac{\beta_0}{\eps}c_2(\eps) + \beta_0 c_3(\eps) \right)\tilde{I}_S(2\eps) \right]\cdot F_{\text{LM}}} + \braket{S_{\mfm\mfn}\Theta_{\mfm\mfn}F_{\text{LM}}(\mfm, \mfn)}_{T^2}^{\text{fin}}
+\end{align}
+
+Next we have to consider the soft limit of real-virtual contributions. The soft limit of the real emission of the one loop matrix amplitude has also been studied by S. Catani, and it's result is given by 
+
+\begin{align}
+    S_\mfm F_{\text{RV}}(\mfm) = &-g^2_{s, b} \sum_{(ij)}^{N_p} \left( 2S_{ij}(p_\mfm)(\vec{T}_i\cdot \vec{T}_j)\cdot F_{\text{LV}} -\frac{\alpha_s(\mu)}{2\pi}\frac{\beta_0}{\eps}2S_{ij}(p_\mfm)(\vec{T}_i\cdot \vec{T}_j)\cdot F_{\text{LM}}\right) \notag \\ 
+    &-g^2_{s, b} \sum_{(ij)}^{N_p}\left( -\frac{[2\alpha_s]}{\eps^2}C_A A_K(\eps) (S_{ij}(p_\mfm))^{1+\eps} (\vec{T}_i \cdot \vec{T}_j)\cdot F_{\text{LM}} \right) \notag \\ 
+    &-g^2_{s, b} \sum_{(ij)}^{N_p}\left( -[\alpha_s]\frac{4\pi\Gamma(1+\eps)\Gamma^3(1-\eps)}{\eps\Gamma(1-2\eps)}\sum_{k \neq i, j}^{N_p} \kappa_{ij} S_{ki}(p_\mfm) (S_{ij}(p_\mfm))^{\eps} f_{abc}T^a_k T^b_i T^c_j F_{\text{LM}}\right)
+\end{align}
+
+The factor \(\kappa_{ij}\) is \(+1\) if \(i, j\) are both incoming, \(-1\) otherwise. Also, \(A_K(\eps) = \frac{\Gamma^3(1+\eps)\Gamma^5(1-\eps)}{\Gamma(1+2\eps)\Gamma^2(1-2\eps)} = 1 + o(\eps^2)\). We have to integrate this expression over the phase space of the soft gluon \(p_\mfn\). This is just means to the integral of powers of the eikonal factor \(S_{ij}(p_\mfm)\), so it's completely analogous to the NLO computation, and the process gives rise to the operators \(I_S\). For the last term, integration is trickier. Also note that this term is different from the others, as it is a triple color correlated contribution. For the moment we leave it indicated as \(I_{\text{tri}}^{\text{RV}}\). 
+
+Consider instead the first term of the expression. This term is similar to the NLO operator, acting on \(F_{\text{LV}}\), the one-loop contribution to the cross section, that contains IR divergences. Those can be extracted using Catani's formula for loop IR poles. 
+
+
 
 \end{document}
 
