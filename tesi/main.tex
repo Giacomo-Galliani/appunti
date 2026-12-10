@@ -430,7 +430,52 @@ Having obtained this expression for the first collinear limit, the second one wi
 
 We make some comments on this result. The first part is integrable, and can be integrated numerically. The second part is the most divergent (\(\propto \eps^{-2}\)), and multiplies directly the LO factor, \(\braket{F_{LM}(1, 2)}\). Those poles are what we expect to be canceled together with the poles form the virtual diagrams. Lastly, the last term, proportional to \(\eps^{-1}\), is proportional to the LO amplitude with rescaled energy. Such factors \emph{do not} arise when computing UV divergences, and therefore must be canceled with the collinear counterterms. 
 
-Let's now add the UV poles that come from the virtual diagrams. We use Catani's representation of renormalized one loop amplitudes: 
+Let's now add the UV poles that come from the virtual diagrams. The universal form of those contributes has been studied in the late 90s by S. Catani. For a generic partonic process, we write the loop expansion of the \emph{renormalized} amplitude 
+
+\begin{align}
+    \ket{\mathcal{M}} = \ket{\mathcal{M}_0} + \frac{\alpha_s(\mu)}{2\pi}\ket{\mathcal{M}_1} + \left( \frac{\alpha_s(\mu)}{2\pi} \right)^2 \ket{\mathcal{M}_2} + \ldots 
+\end{align}
+
+Squaring this, we obtain 
+
+\begin{align}
+    \braket{\mathcal{M} | \mathcal{M}} = \braket{\mathcal{M}_0 |\mathcal{M}_0} + \frac{\alpha_s(\mu)}{2\pi}(\braket{\mathcal{M}_0 | \mathcal{M}_1} + \braket{\mathcal{M}_1 | \mathcal{M}_0}) + o(\alpha_s^2)
+\end{align}
+
+So at NLO we see that only the interference term between the born and the 1-loop amplitude are relevant. Catani found a general formula to write \(\ket{\mathcal{M}_1}\) in terms of an operator, \(I_1(\eps)\), acting on the tree level amplitude \(\ket{\mathcal{M}_0}\), plus a finite piece: 
+
+\begin{align}
+    \ket{\mathcal{M}_1} = I_1(\eps)\ket{\mathcal{M}_0} + \ket{\mathcal{M}^{\text{fin}}_1}, \quad I_1(\eps) = \frac{1}{2}\frac{e^{\gamma_E \eps}}{\Gamma(1-\eps)}\sum_{(ij)}^{N_p} \frac{\mathcal{V}_i^{\text{sing}}}{(\vec{T}_i^2)}(\vec{T}_i \cdot \vec{T}_j)\left( \frac{\mu^2}{2p_i \cdot p_j} \right)^{\eps}e^{i\pi\lambda_{ij}\eps}, \quad \mathcal{V}_i^{\text{sing}} = \frac{\vec{T}_i^2}{\eps^2} + \frac{\gamma_i}{\eps}
+\end{align}
+
+where \(\gamma_i\) are the anomalous dimemensions of the partons, that are \(\gamma_q = 3C_F/2, \, \gamma_g = \beta_0 = 11/6 C_A - 2/3 T_R n_f\). 
+
+What we need is not the one-loop amplitude in terms of the Born amplitude, but rather the NLO contribution from virtual diagrams in terms of the LO cross section, \(F_{\text{LM}}\). This is given by 
+
+\begin{align}
+    \braket{\mathcal{M} | \mathcal{M}}_{\alpha_s} &= \frac{\alpha_s(\mu)}{2\pi}(\braket{\mathcal{M}_0 | \mathcal{M}_1} + \braket{\mathcal{M}_1 | \mathcal{M}_0}) \notag \\ 
+    &= \frac{\alpha_s(\mu)}{2\pi}(\braket{\mathcal{M}_0 |I_1(\eps) | \mathcal{M}_0} + \braket{\mathcal{M}_0 | I_1^\dagger(\eps) | \mathcal{M}_0}) + \frac{\alpha_s(\mu)}{2\pi}(\braket{\mathcal{M}_0 | \mathcal{M}^{\text{fin}}_1} + \braket{\mathcal{M}_1^{\text{fin}} | \mathcal{M}_0})
+\end{align}
+
+So we write 
+
+\begin{align}
+    F_{\text{LV}} = I_V(\eps) \cdot F_{\text{LM}} + F_{\text{LV}}^{\text{fin}}, \quad I_V(\eps) = \frac{\alpha_s(\mu)}{2\pi}(I_1(\eps) + I_1^\dagger(\eps)) 
+\end{align}
+
+explicitly, 
+
+\begin{align}
+    I_V(\eps) = [\alpha_s]\sum_{(ij)}^{N_p} \frac{\mathcal{V}_i^{\text{sing}}}{\vec{T}_i^2}(\vec{T}_i \cdot \vec{T}_j) (2p_i \cdot p_j)^{-\eps} \cos (\pi \lambda_{ij}\eps)
+\end{align}
+
+Our next goal is evaluate \(I_V\) for our process, \(q \bar{q} \to X\). This is perhaps the easiest possibile example, as there are only two incoming partons involved in the process, \(q, \bar{q}\). Since they have the same casimir and anomalous dimension, the two addends in the sum are equal. Also we've previously shown that color conservation implies \(\vec{T}_q \cdot \vec{T}_{\bar{q}} = -C_F\). Lastly, we use \(\lambda_{q\bar{q}}=1, 2p_1\cdot p_2 = s\) to get 
+
+\begin{align}
+    I_V(\eps) = -2[\alpha_s] \left( \frac{C_F}{\eps^2} + \frac{3C_F}{2\eps} \right) s^{-\eps} \cos (\pi \eps)
+\end{align}
+
+The full contribution to the cross section is therefore 
 
 \begin{align}
     2sd\sigma^{V} = -2[\alpha_s]\cos(\eps \pi)\left( \frac{C_F}{\eps^2}+\frac{3C_F}{2\eps} \right)s^{-\eps}\braket{F_{LM}(1, 2)} + \braket{F_{LV}^{fin}(1, 2)}
@@ -545,7 +590,7 @@ The angular integral is slightly more complicated, and can be expressed in terms
 
 \begin{align}
     \label{eq:intsoftlimNLO}
-    \braket{S_{\mathfrak{m}}F_{LM}(\mathfrak{m})} = -[\alpha_s]\frac{(2E_{\max}/\mu)^{-2\eps}}{\eps^2}\sum_{(ij)}^{N_p}\braket{\eta_{ij}^{-\eps}K_{ij}(\vec{T}_i \cdot \vec{T}_j)F_{LM}}
+    \braket{S_{\mathfrak{m}}F_{LM}(\mathfrak{m})} = -[\alpha_s]\frac{(2E_{\max}/\mu)^{-2\eps}}{\eps^2}\sum_{(ij)}^{N_p}\braket{\eta_{ij}^{-\eps}K_{ij}(\vec{T}_i \cdot \vec{T}_j)F_{LM}} \equiv \braket{I_S(\eps)\cdot F_{\text{LM}}}
 \end{align}
 
 We now proceed in substituting the singular limits, and define a partition of the phase space, that has the following properties: 
@@ -1519,10 +1564,43 @@ Next we have to consider the soft limit of real-virtual contributions. The soft 
     &-g^2_{s, b} \sum_{(ij)}^{N_p}\left( -[\alpha_s]\frac{4\pi\Gamma(1+\eps)\Gamma^3(1-\eps)}{\eps\Gamma(1-2\eps)}\sum_{k \neq i, j}^{N_p} \kappa_{ij} S_{ki}(p_\mfm) (S_{ij}(p_\mfm))^{\eps} f_{abc}T^a_k T^b_i T^c_j F_{\text{LM}}\right)
 \end{align}
 
-The factor \(\kappa_{ij}\) is \(+1\) if \(i, j\) are both incoming, \(-1\) otherwise. Also, \(A_K(\eps) = \frac{\Gamma^3(1+\eps)\Gamma^5(1-\eps)}{\Gamma(1+2\eps)\Gamma^2(1-2\eps)} = 1 + o(\eps^2)\). We have to integrate this expression over the phase space of the soft gluon \(p_\mfn\). This is just means to the integral of powers of the eikonal factor \(S_{ij}(p_\mfm)\), so it's completely analogous to the NLO computation, and the process gives rise to the operators \(I_S\). For the last term, integration is trickier. Also note that this term is different from the others, as it is a triple color correlated contribution. For the moment we leave it indicated as \(I_{\text{tri}}^{\text{RV}}\). 
+The factor \(\kappa_{ij}\) is \(+1\) if \(i, j\) are both incoming, \(-1\) otherwise. Also, \(A_K(\eps) = \frac{\Gamma^3(1+\eps)\Gamma^5(1-\eps)}{\Gamma(1+2\eps)\Gamma^2(1-2\eps)} = 1 + o(\eps^2)\). We have to integrate this expression over the phase space of the soft gluon \(p_\mfn\). This is just means to the integral of powers of the eikonal factor \(S_{ij}(p_\mfm)\), so it's completely analogous to the NLO computation, and the process gives rise to the operators \(I_S\), or related operators. For the last term, integration is trickier. Also note that this term is different from the others, as it is a triple color correlated contribution. For the moment we leave it indicated as \(I_{\text{tri}}^{\text{RV}}\). 
 
-Consider instead the first term of the expression. This term is similar to the NLO operator, acting on \(F_{\text{LV}}\), the one-loop contribution to the cross section, that contains IR divergences. Those can be extracted using Catani's formula for loop IR poles. 
+Consider instead the first term of the expression. This term is similar to the NLO operator, acting on \(F_{\text{LV}}\), the one-loop contribution to the cross section, that contains IR divergences. Those can be extracted using Catani's formula for loop IR poles that we already discussed. One than gets 
 
+\begin{align}
+    [\alpha_s^2]\braket{[I_S (\eps)\bar{I}_1(\eps) + \bar{I}_1^\dagger(\eps) I_S(\eps)]\cdot F_{\text{LM}}}
+\end{align}
+
+The operator \(I_V = \bar{I}_1 + \bar{I}_1^\dagger\) does not appear right away because \(I_1, I_S\) have a non-vanishing commutator. We add an substract the operators to get 
+
+\begin{align}
+    \frac{1}{2} I_S(\bar{I}_1 + \bar{I}_1^\dagger) + \frac{1}{2} I_S(\bar{I}_1 - \bar{I}_1^\dagger) + \frac{1}{2}(\bar{I}_1^\dagger + \bar{I}_1)I_S - \frac{1}{2}(\bar{I}_1^\dagger - \bar{I}_1)I_S = \frac{1}{2}\left( I_S I_V + I_V I_S \right) + \frac{1}{2}[I_S, \bar{I}_1 - \bar{I}_1^\dagger]
+\end{align}
+
+so this term has been split into a term that depends simply on \(I_S, I_V\) the old NLO operators, and a triple color correlated term. For the second term in the soft limit we have to integrate \(S_{ij}(p_\mfm)^{1+\eps}\) on the final phase space of the gluon \(\mfm\), and one obtains 
+
+\begin{align}
+    2g^2_{s, b}\sum_{(ij)}^{N_p} \braket{(S_{ij})^{1+\eps}(\vec{T}_i \cdot \vec{T}_j)\cdot F_{\text{LM}}} = [\alpha_s]\braket{\tilde{I}_s(2\eps)\cdot F_{\text{LM}}}
+\end{align}
+
+So the result for the integration over the phase space of the soft \(\mfm\) gluon in the real emission of one loop amplitude gives 
+
+\begin{align}
+    \braket{S_\mfm F_{\text{LM}}(\mfm)} = &\frac{[\alpha_s]^2}{2} \braket{[I_S I_V + I_V I_S]\cdot F_{\text{LM}}} \notag \\ 
+    &+[\alpha_s] \braket{I_S \cdot F_{\text{LV}}^{\text{fin}}} -[\alpha_s]^2 \frac{\Gamma(1-\eps)}{e^{\eps\gamma_E}}\frac{\beta_0}{\eps}\braket{I_S \cdot F_{\text{LM}}} - \frac{[\alpha_s]^2}{\eps^2}\braket{I_S(2\eps)\cdot F_{\text{LM}}} \notag \\ 
+    &+[\alpha_s]^2\braket{\left[\frac{1}{2}[I_S, \bar{I}_1 - \bar{I}_1^{\dagger}] + I_{\text{tri}}^{\text{RV}}\right]\cdot F_{\text{LM}}}
+\end{align}
+
+All terms that are quartic or triple color correlated are in this expression (First and last line). Since they come from soft/virtual corrections, they depend on \(F_{\text{LM}}\) with energy \emph{not} rescaled (we will refere at those as unboosted kinematics). Also double color correlated quantities appear in this expression, also associated with unboosted kinematics. Those can cancel only with other double color correlated terms related with unboosted kinematics. Our next task in therefore find those other corrections in \(\Sigma_N\). Of course, this can arise only from (one) loop diagrams, and from soft limits. Sureley the hard collinear emission of the real emission correction of the one loop amplitude fits the category. Their expression is given by 
+
+\begin{align}
+    \braket{\bar{S}_{\mfm}C_{i\mfm}w^{\mfm i}\Delta^{(\mfm)}F_{\text{RV}}(\mfm)}
+\end{align}
+
+The analysis of this term is similar to the NLO analysis, when we considered the hard collinear limit of \(1_a + 1_b \to X + (N+1)g\), thanks to Catani's formula that closely relates the one loop amplitude in terms of the Born amplitude. The main difference is that we will have to use 1 loop level splitting functions, that we label as \(P_{aa}^{1L}\). 
+
+It's useful to split IS collinear limit with FS collinear limit. We start by the latter. In those, a FS gluon can split into two gluons, so we only have to deal with \(P_{gg}\) splitting function (no flavour change can occur). 
 
 
 \end{document}
