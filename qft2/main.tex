@@ -89,10 +89,53 @@ witch makes sense because the RHS is the vacuum expectation value of the field, 
     \phi_{cl} = \bra{\Omega}\phi\ket{\Omega}_J 
 \end{align}
 
+\chapter{Other aspects of renormalization}
 
+\section{Brief recap}
 
+We start by recalling some general aspects of renormalization, using the \(\phi^n\) example. The lagrangian is therefore \(\mcL = \frac{1}{2}(\partial_\mu\phi)^2 - \frac{1}{2}m^2\phi^2 - \frac{\lambda}{n!}\phi^n\). Now a Feynman diagram, containing \(V\) vertices, \(L\) loops, in \(d = 4-2\eps\) dimensions is given by 
 
+\begin{align}
+    \int d^d \ell_1 \ldots d^d \ell_L \mcI 
+\end{align}
 
+where \(\mcI\) is the integrand, that carries a factor \(1/\ell^2\) for each propagator. Using \(D = dL - 2p\) (superficial degree of divergence), one then has the following scenarios: 
+
+\begin{enumerate}
+    \item if \(D \geq 0\), then the integral has an asyntodic behavior as \(\int_0^\Lambda x^n, \, n  > 0 \implies \propto  \Lambda^{n+1}\)
+    \item if \(D =0\), \(\int \frac{dx}{x} \implies \propto \log(\Lambda)\)
+    \item if \(D < 0\), \(\int \frac{dx}{x^n}, \, n > 1, \, \implies\) UV finite result. 
+\end{enumerate}
+
+there are some exeptions to this rule (wich is also why it's called \emph{superficial} degree of divergence): diagrams can have divergent sub-diagrams, of course tree level diagram are finite but have \(D = 0\), and also simmetries (e.g. gauge symmetries) can reduce the divergence of some amplitudes, both at the level of the single diagram, and also at the level of amplitude. 
+
+For every spacetime dimension \(d\) at tree level there are \(V = p+1\) vertices, with \(p\) the number of propagators. To get one loop, one adds 3 propagators and 2 vertices. Thus, each loop decreases by one the difference between the number of vertices and the number of propagators, that at tree level is one: \(L = P - V +1\). Also, \(n\) lines are attacched to a vertex in a \(\phi^n\) theory, so that \(nV = N +2P\), with \(N\) the external particles (or lines if one wishes). Using this expressions, one can express \(D\) in terms of \(d, n, N, V\): 
+
+\begin{align}
+    D &= dL -2p = d -dV + (d-2)p = d -dV + (d-2)\frac{nV - N}{2} = \notag \\ 
+    &= d + V\left( \frac{n(d-2)}{2} -d \right) - N \frac{d-2}{2}
+\end{align}
+
+The most important piece of this equation is the coefficient of \(V\), \(\frac{n(d-2)}{2}\). Notice this is also (minus) the mass dimension of the coupling \(\lambda\), as \( [\mcL] = d, [\phi] = (d-2)/2 \implies [\lambda \phi^n] = d, \, [\lambda] = n\frac{d-2}{2}-d\). It's important becouse the pertubative expansion of amplitudes in orders of the coupling \(\lambda\) can be also viewed as an expansion in the number of vertices: if the coefficient is positive, this means that going further in perturbation theory, the diagrams get more and more divergent. Those theories are called \emph{non-renormalizable}. Instead, if the coefiicient is zero we call the theory \emph{renormalizable}, and if the coefficient is negative \emph{super-renormalizable}. 
+
+In QED, in \(d =4\), the mass dimension of the coupling \(e\) is zero. Does this mean that the theory is renormalizable, or, equivalently, that the superficial degree of divergence is only a function of \(d, N_{e}, N_\gamma\)? 
+
+Call \(P_{e/\gamma}\) and \(N_{q/\gamma}\) the number of propagators or external lines for electrons and photons. Of course we have to distinguish them because the propagator of the electron is \(\approx \frac{1}{\ell}\), while the propagator of the photon is \(\approx \frac{1}{\ell^2}\). The number of loops is again given by \(L = P_e + P_\gamma -V +1\), and the numer of verteces is given by \(V = \frac{1}{2}(2P_e + N_e) = 2P_\gamma + N_\gamma\). The degree of divergence is therefore 
+
+\begin{align}
+    D &= dL -2P_\gamma - P_e = d - dV + (d-2)P_\gamma + (d-1)P_e = d - dV + \frac{(d-2)}{2}(V - N_\gamma) + (d-1)(V - N_e) \notag \\ 
+    &= d +V \left( -d + \frac{d-2}{2} + d-1 \right) -(d-1)N_e - \frac{d-2}{2}N_\gamma = d + V\left(\frac{d-4}{2}  \right) -(d-1)N_e - \frac{d-2}{2}N_\gamma 
+\end{align}
+
+So indeed in \(d = 4\) QED is renormalizable. 
+
+Before renormalizing QED, let's quicly remember the steps we went through when we renormalized \(\phi^4\) theory. The lagrangian with the bare masses, coupling and fields is given by 
+
+\begin{align}
+    \mcL = \frac{1}{2}(\partial_\mu \phi)^2 - \frac{1}{2}m_0^2 \phi^2 - \frac{\lambda_0}{4!}\phi_0^4
+\end{align}
+
+The sdof is \(D = 4 - 2N\). There are then 3 divergent diagrams: \(N=0, 2, 4\). The former is an un-observable vacuum energy (infinite) shift. The second are self energy diagrams, and the last are corrections to \(\phi\phi \to \phi\phi\) amplitude. To fix the divergences, one writes the lagrangian in terms of physical quantites + counterterms, and then fixes the counterterms using renormalization conditions.   
 
 \end{document}
 

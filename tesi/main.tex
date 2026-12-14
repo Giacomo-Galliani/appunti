@@ -609,9 +609,23 @@ We find
 
 Now the last line has all the singularities removed. The first one we have computed, with all the \(\eps\) poles fully explicit. Thus we need to compute the second term, to compute the total \emph{real emission} NLO corrections. As always, we also want to express the result in such a way that the combination with the virtual IR poles is straightforward. 
 
-Of course, in the sum of the second term of eq. \ref{eq:intFLMm}, there are two disinct classes of corrections: in the case where \(i = a\), the unresolved FS gluon is emmitted by a IS parton. In the second case, it is emitted by another FS gluon. The former is more complicated for two reasons: the initial state parton can be both a gluon or a quark, and the factorization is given by a \emph{rescaled} LO \(F_{LM}\). The integral over the energy \(E_{\mathfrak{m}}\) is not computable because it is process dependent. We must use a strategy similar to what we did for \(pp \to X\) in the previous section.   
+Of course, in the sum of the second term of eq. \ref{eq:intFLMm}, there are two disinct classes of corrections: in the case where \(i = a\), the unresolved FS gluon is emmitted by a IS parton. In the second case, it is emitted by another FS gluon. The former is more complicated for two reasons: the initial state parton can be both a gluon or a quark, and the factorization is given by a \emph{rescaled} LO \(F_{LM}\). The integral over the energy \(E_{\mathfrak{m}}\) is not computable because it is process dependent. We must write it as a convolution, in such a way that divergences that arise are canceled with pdfs renormalization counterterms. 
 
-We start by considering this last case. The form of the collinear IS limit is universal, 
+We start by considering a final state gluon that splits into two: 
+
+\begin{align}
+    \braket{\bar{S}_\mfm C_{i\mfm}\Delta^{(\mfm)}F_{\text{LM}}(\mfm)} = \braket{\frac{2g^2_{s,b}}{E_\mfm E_i \rho_{\mfm i}} P_{gg}(z)F_{\text{LM}}([i\mfm])}, \quad i \in {3, \ldots, N_p}
+\end{align}
+
+we see that the two gluons \(i, \mfm\) became collinear and now they are a single clustered gluon, \([i\mfm]\) with momentum \(p_{[i\mfm]} = p_i + p_\mfm\). We need to do two things: perform the integral over the phase space of \(\mfm\), and also rename \([i\mfm] \to i\). This also suggests that we should change the integration over \(d^{(d-1)}P_i\) to \(d^{(d-1)}P_{[i\mfm]}\) in the brakets. Since the splitting functions are already function of \(z = E_i / (E_i+E_\mfm)\), we make the following switch of variables: \(E_i, E_\mfm \to z, E_{[i\mfm]} = E_i + E_{\mfm}\). The jacobian of this trasformation is \(E_{[i\mfm]}\), and we obtain (after integrating over the angle of \(\mfm\))
+
+\begin{align}
+    \braket{\bar{S}_\mfm C_{i\mfm}\Delta^{(\mfm)}F_{\text{LM}}(\mfm)} = -\frac{[\alpha_s]}{\eps}\frac{\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\braket{\int_0^{E_{\max}} dE_{[i\mfm]} E_{[i\mfm]}^{d-4} \int_0^{\frac{E_{\max}}{E_{[i\mfm]}}} dz [z(1-z)]^{-2\eps} (I-S_z) z P_{gg}(z) F_{\text{LM}} }
+\end{align}
+
+We also used \(C_{i\mfm}\Delta^{(\mfm)} = z\) for \(i \in 3, \ldots, N_p\). Now we treat more carefully the last integral, that is given by 
+
+We now deal with IS collinear splitting. The form of the collinear IS limit is universal, 
 
 \begin{align}
     \braket{\bar{S}_{\mathfrak{m}}C_{a\mathfrak{m}}\Delta^{(\mathfrak{m})}F_{LM}(\mathfrak{m})} = \braket{\bar{S}_{\mathfrak{m}}\frac{g^2_{s,b}}{E^2_{\mathfrak{m}}\rho_{\mathfrak{m}a}} \frac{1-z}{z}P_{aa}(z)F_{LM}(z\cdot 1_a, 2_b ; \ldots)}
