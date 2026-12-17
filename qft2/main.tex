@@ -129,14 +129,281 @@ Call \(P_{e/\gamma}\) and \(N_{q/\gamma}\) the number of propagators or external
 
 So indeed in \(d = 4\) QED is renormalizable. 
 
-Before renormalizing QED, let's quicly remember the steps we went through when we renormalized \(\phi^4\) theory. The lagrangian with the bare masses, coupling and fields is given by 
+Before renormalizing QED, let's quickly remember the steps we went through when we renormalized \(\phi^4\) theory. The lagrangian with the bare masses, coupling and fields is given by 
 
 \begin{align}
     \mcL = \frac{1}{2}(\partial_\mu \phi)^2 - \frac{1}{2}m_0^2 \phi^2 - \frac{\lambda_0}{4!}\phi_0^4
 \end{align}
 
-The sdof is \(D = 4 - 2N\). There are then 3 divergent diagrams: \(N=0, 2, 4\). The former is an un-observable vacuum energy (infinite) shift. The second are self energy diagrams, and the last are corrections to \(\phi\phi \to \phi\phi\) amplitude. To fix the divergences, one writes the lagrangian in terms of physical quantites + counterterms, and then fixes the counterterms using renormalization conditions.   
+The sdof is \(D = 4 - 2N\). There are then 3 class of diagrams that contain UV divergences : \(N=0, 2, 4\). The former is an un-observable vacuum energy (infinite) shift. The second are self energy diagrams, and the last are corrections to \(\phi\phi \to \phi\phi\) amplitude. To fix the divergences, one writes the lagrangian in terms of physical quantites + counterterms, and then fixes the counterterms using renormalization conditions.   
+
+The full lagrangian now reads 
+
+\begin{align}
+    \mcL = \frac{1}{2}(\partial_\mu \phi)^2 - \frac{1}{2}m^2\phi^2 - \frac{\lambda}{4!}\phi^4 + \frac{1}{2}\delta_z (\partial_\mu \phi)^2 - \frac{1}{2}\delta_m \phi^2 - \frac{\delta_\lambda}{4!}\phi^4 
+\end{align}
+
+with \(\delta_z = z-1, \, \delta_m = m_0 Z - m^2, \, \delta_\lambda = \lambda_0 Z^2 - \lambda \).
+
+What are our renormalization conditions? First, it's useful to define the physical mass of the field as the pole of the propagator. This means that 
+
+\begin{align}
+    \int \frac{d^3p e^{ip\cdot (x_1-x_2)}}{(2\pi)^3(2E_p)}\bra{\Omega}T\left\{ \phi(x_1)\phi(x_2) \right\}\ket{\Omega} = \frac{i}{p^2 - m^2} + \left\{ \text{reg.} \right\}, \quad \text{if} \, p^2 \to m^2
+\end{align}
+
+The other problematic green function is the 4 point interaction vertex, \(\Gamma_{\phi^4}\). Our renormalization condition will be \(\Gamma_{\phi^4} = -i\lambda, \, s= 4m^2, t, u=0\). To fix the counterterms, first we need to read the feynman rules from the lagrangian. They are the usual \(\phi^4\) rules, plus the terms arising from the counterterm lagrangian. Those are \(i (p^2\delta_Z - \delta_m)\) for the propagator, as well as \(-i\delta_\lambda\) for the vertex. 
+
+Consider first the \(\phi\phi \to \phi\phi\) amplitude. At tree level, 
+
+\begin{align}
+    i\mcM = -i\lambda -i\delta_\lambda + 0(\lambda^2) 
+\end{align}
+
+and applying the renormalization condition, it's clear that \(\delta_\lambda = o(\lambda^2)\). Then at one-loop, the amplitude becomes 
+
+\begin{align}
+    i\mcM = -i\lambda + (-i\lambda)^2\left[ iV(s) + iV(t) + iV(u) \right] - i\delta_\lambda
+\end{align}
+
+with \(V(p^2) = -\frac{1}{32\pi^2}\int_0^1 dx \left( \frac{2}{\eps} - \gamma_E + \log(4\pi) \right) - \log(m^2 - x(1-x)p^2) + o(\eps)\). Then one finds 
+
+\begin{align}
+    \delta_\lambda = -\lambda^2 [V(4m^2) + 2V(0)] = \frac{\lambda^2}{32\pi^2}\int_0^1 dx \left[ \frac{4}{\eps} - 3\gamma_E + 3\log(4\pi) - 2\log(m^2) - \log(m^2 - x(1-x)4m^2)\right]
+\end{align}
+
+and the amplitude is now finite for all kinematic configurations. Turning our attention on the two point function, the sum of all 1PI insertions on the propagator gives 
+
+\begin{align}
+    -iM(p^2) = -\frac{i\lambda}{2}\frac{1}{(4\pi)^{d/2}}\frac{\Gamma(1-d/2)}{m^{2(1-d/2)}} + i(p^2 \delta_Z - \delta_m)
+\end{align}
+
+and the resummed propagator is given by 
+
+\begin{align}
+    \frac{i}{p^2 - m^2 - M(p^2)}
+\end{align}
+
+so the renormalization requirement is actually \(M^2(m^2) = 0\). Also, if at this scale we want the propagator to have the usual residue, we furthermore require that \(\frac{d}{dp^2}M^2(m^2) = 0\). At \(o(\lambda^2)\), this means setting \(\delta_Z = 0\), and \(\delta_m = -\frac{\lambda}{2}\frac{1}{(4\pi)^{d/2}}\frac{\Gamma(1-d/-2)}{m^{2(1-d/2)}}\). 
+
+\section{Renormalization of QED}
+
+The bare lagrangian is 
+
+\begin{align}
+    \mcL = -\frac{1}{4}(F_{\mu\nu})^2 + \bar{\psi}(i \slashed{\partial} - m)\psi - e_0 \bar{\psi}\gamma^\mu A_\mu \psi 
+\end{align}
+
+The superficial degree of freedom is \(D = 4 - N_\gamma - \frac{3}{2}N_e\). We can then count all of the classes of diagrams that contain divergences: starting with external photons only, we have
+
+\begin{enumerate}
+    \item \(D=4\), usual vaccum shift. 
+    \item \(D = 3\), with \(N_\gamma = 1\) 
+    \item \(D=2\), with \(N_\gamma = 2\) 
+    \item \(D=1\), with \(N_\gamma = 3\)
+    \item \(D=0\), with \(N_\gamma = 4\)
+    \item \(D = 1\), with \(N_e = 2\)
+    \item \(D = 0\), with \(N_e = 2, N_\gamma = 1\)
+\end{enumerate}
+
+This list may worry you at first: there are seven class of diagrams that potentially contain divergences. We do not have enough parameters in our lagrangian to cure them all. Thankfully, most of those classes actually do not count. 
+
+To strart, consider case 2. In this, we have an external photon. But in QED things cannot get too strange: the photon must be attached with a fermion line. So in reality all the matrix elements that fall in this class must be proportional to 
+
+\begin{align}
+    -ie \int d^4x e^{-iqx}\bra{\Omega}T\left\{ j^\mu \right\}\ket{\Omega} = 0 
+\end{align}
+
+with \(j^\mu = \bar{\psi}\gamma^\mu \psi\), the EM current. The equality follows from lorentz invariance: a non-zero result would pick a preferred direction in spacetime. 
+
+Actually, other symmetries can be used to show the equality. Remember that charge conjugation, \(C\), is a symmetry of QED: but the current changes sign under it: \(C j^\mu C^\dagger = -j^\mu\). Then, 
+
+\begin{align}
+    \bra{\Omega}j^\mu \ket{\Omega} = \bra{\Omega} C^\dagger Cj^\mu C^\dagger C\ket{\Omega} = -\bra{\Omega}j^\mu \ket{\Omega} = 0  
+\end{align}
+
+This of course applies to any number of odd currents. So also 4. vanishes. 
+
+Next consider 5. Consider the amplitude amputated, and label \(\mu, \nu, \sigma, \rho\) the spacetime indexes of the photons. Label it \(\mcM^{\mu\nu\rho\sigma}\). WI tells us that \(k_\rho \mcM^{\mu\nu\rho\sigma} = 0\), so we can deduce the tensor structure of the amplitude, \(\propto (g^{\mu\nu}k^\sigma - g^{\mu\sigma}k^\nu)\). Since this holds for all the 4 distinct indexes, we get that the numerator has a mass dimension of 4. But the amplitude must be dimensionless (\(2\to 2\) amplitude), so in the denominator we must have 8 (\(4+d\)) powers of the loop momentum. Thus the integral is convergent. 
+
+We only need to worry aboout 3. 6. and 7. that are the photon self energy, the electron self energy and lastly the vertex corrections. 
+
+Photon self energy is in particular very interesting. This because at tree level, the photon mass is explicitly set to zero by gauge invariance. If this changes with quantum corrections is an interesting question. Let's investigate. 
+
+Call the sum of all 1PI corrections to the two point photon function \(i\Pi^{\mu\nu}(q)\). Of course WI must hold, so that \(\Pi^{\mu\nu} \propto g^{\mu\nu} - \frac{q^\mu q^\nu}{q^2}\). 
+
+An important point is that such structure has a pole in \(q^2 = 0\). Now, we know that the propagator itself must have a pole in the physical mass, and \(\Pi^{\mu\nu}\) could at best provide a shift of this value. It would be very strange if the shift itself has a pole. So we \emph{require} \footnote{It can be proven it a rigouros way, but it's hard and we don't have the time to go into the details.} that the photon self energy has the following tensor structure: 
+
+\begin{align}
+    \Pi^{\mu\nu}(q^2) = \Pi(q^2)(q^2 g^{\mu\nu} - q^\mu q^\nu)
+\end{align}
+
+with \(\Pi(q^2)\) a scalar function, regular at \(q^2 = 0\). Now let's look at the resummed propagator: 
+
+\begin{align}
+    -i\frac{g^{\mu\nu}}{q^2} - i\frac{g^\mu_\rho}{q^2}[i(q^2 g^{\rho\sigma} - q^\rho q^\sigma)]\Pi(q^2)\frac{ig^\nu_\sigma}{q^2} + \ldots
+\end{align}
+
+Let's call \(\Delta^\rho_\nu = g^\rho_\nu - q^\rho q_\nu /q^2 \), we write 
+
+\begin{align}
+    \frac{-ig^{\mu\nu}}{q^2} - \frac{i g^\mu_\rho}{q^2}\Delta^{\nu\rho}\Pi(q^2) - \frac{ig^\mu_\rho}{q^2}\Delta^\rho_\sigma \Delta^{\sigma \nu}\Pi^2(q^2) + \ldots 
+\end{align}
+
+It's easy to check that \(\Delta^\rho_\sigma \Delta^{\sigma}_\nu = \Delta^\rho_\nu\), so we get a geometric sum: 
+
+\begin{align}
+    &\frac{-ig^{\mu\nu}}{q^2} + \frac{i}{q^2}\frac{q^\mu q^\nu}{q^2} -i\frac{g^\mu_\rho}{q^2}\Delta^{\rho \nu} (\Pi(q^2) + \Pi^2(q^2) + \ldots) - \frac{i}{q^2}\frac{q^\mu q^\nu}{q^2} = \notag \\ 
+    &-\frac{i}{q^2}\left[ g^{\mu\nu} - \frac{q^\mu q^\nu}{q^2} \right] - \frac{i}{q^2}\left[ g^{\mu\nu} - \frac{q^\mu q^\nu}{q^2} \right](\Pi(q^2) + \Pi^2(q^2) + \ldots) - \frac{i}{q^2}\frac{q^\mu q^\nu}{q^2} = \notag \\ 
+    &-\frac{i}{q^2}\left[ g^{\mu\nu} - \frac{q^\mu q^\nu}{q^2} \right] \left(\frac{1}{1-\Pi(q^2)} \right) - \frac{i}{q^2}\frac{q^\mu q^\nu}{q^2}
+\end{align}
+
+The last term may look strange, but in an S-matrix we can always not consider it, as the photon will be attached to a fermion line, and the the structure \(q^\mu q^\nu\) gives zero via Dirac's equation on the spinors.
+
+The important point is that, provided \(\Pi(q^2)\) is regular at \(q^2 =0\) as we explicitly requested, virtual corrections cannot give the photon a mass: it remains protected at zero by gauge invariance at every loop level. 
+
+\subsection{One loop photon self-energy - in detail}
+
+Of course we can compute \(\Pi(q^2)\) up to \(o(e^2)\). We call this contribution \(i\Pi^{\mu\nu}_2(q^2)\). Clearly, the only one-loop diagram that contributes to the photon two point function in QED is a fermion loop contribution, see fig \ref{fig:1loopgammaselfenergy}. It's amplitude is quickly found: 
+
+\begin{align}
+    \label{eq:gammaselfenergy}
+    i\Pi_2^{\mu\nu}(q^2) &= (-)(-ie)^2 \int \frac{d^d k}{(2\pi)^d}\text{Tr}\left[ \gamma^\mu \frac{i(\slashed{k} + m)}{k^2 - m^2}\gamma^\mu \frac{i(\slashed{k} + \slashed{q} + m)}{(k+q)^2 - m^2} \right] \notag \\ 
+    &= -4e^2 \int \frac{d^dk }{(2\pi)^d} \frac{m^2 g^{\mu\nu} + k^\mu (k+q)^\nu + k^\nu(k+q)^\mu - g^{\mu\nu}k\cdot (k+q)}{(k^2 - m^2)[(k+q)^2 -m^2]}
+\end{align}
+
+
+\begin{figure}
+    \begin{center}
+    \caption{One loop correction to photon self-energy}
+    \label{fig:1loopgammaselfenergy}
+    \begin{tikzpicture}
+        \begin{feynman}
+            \vertex (a); 
+            \vertex [right = of a] (b); 
+            \vertex [right = of b] (c); 
+            \vertex [right = of c] (d); 
+            \diagram{
+                (a) -- [boson, momentum = \(q\)] (b); 
+                (b) -- [fermion, half left] (c);
+                (c) -- [fermion, half left, momentum = \(k\)] (b);
+                (c) -- [boson] (d);  
+            }; 
+        \end{feynman}
+    \end{tikzpicture}
+    \end{center}
+\end{figure}
+
+Equation \ref{eq:gammaselfenergy} is what's called a tensor feynman integral. There are various methods to write a tensor feynman integral into a combination of scalar feynman integrals. The simplest is by using feynman parameters, and we covered it last semester. Another possibility is the Passarino-Veltman reduction, that we will now describe.  
+
+This algorithm uses both the tensor structure and smart ways to write the scalar products such as \(k\cdot q\) to simplify the equations. For this reason it is pretty effective when the tensor structure have additional restrictions, e.g. in gauge theories from Ward Identities. 
+
+Write therefore 
+
+\begin{align}
+    i\Pi_2(q^2)(q^2 g^{\mu\nu} - q^\mu q^\nu) = -4e^2 \int \frac{d^dk }{(2\pi)^d} \frac{m^2 g^{\mu\nu} + k^\mu (k+q)^\nu + k^\nu(k+q)^\mu - g^{\mu\nu}k\cdot (k+q)}{(k^2 - m^2)[(k+q)^2 -m^2]}
+\end{align}
+
+Our goal is to determine the scalar function \(\Pi(q^2)\). To this end we contract the expression with the metric tensor, and we get 
+
+\begin{align}
+    \label{eq:photonscalarselfenergy}
+    i\Pi(q^2)q^2(d-1) &= -4e^2 \int \frac{d^d k}{(2\pi)^d}\frac{(2-d)k \cdot (k+q) - dm^2}{\mcD_1 \mcD_2} \notag \\ 
+    &= -4e^2 \int \frac{d^d k}{(2\pi)^d}\frac{(2-d)k^2 + (2-d)k\cdot q - dm^2}{\mcD_1 \mcD_2}
+\end{align}
+
+where \(\mcD_1 = k^2 -m^2, \, \mcD_2 = (k+q)^2 - m^2\). We also label the scalar feyman integrals as \(A_0 = \int \frac{d^dk}{(2\pi)^d} \frac{1}{\mcD_1} = \int \frac{d^dk}{(2\pi)^d} \frac{1}{\mcD_2}\), and \(B_{00} = \int \frac{d^dk}{(2\pi)^d} \frac{1}{\mcD_1\mcD_2}\). The goal of the Passarino-Veltman reduction is to write the RHS of eq \ref{eq:photonscalarselfenergy} only in terms of \(A_0, B_{00}\). This means getting rid in some way of the powers of \(k\) in the numerator. We do this in the following way:
+
+\begin{enumerate}
+    \item for the powers \(k^2\), we can use \(k^2 + m^2 - m^2\). Then we can simplify the first with the denominator. In this way we get 
+    \begin{align}
+        \int \frac{d^dk}{(\pi)^d}\frac{k^2}{\mcD_1 \mcD_2} = \int \frac{d^dk}{(2\pi)^d} \frac{1}{\mcD_1} - m^2 \int \frac{d^dk}{(2\pi)^d} \frac{1}{\mcD_1\mcD_2} = A_0 -m^2 B_{00}
+    \end{align}
+    \item for the scalar product \(2k\cdot q\), we can write it as \((k+q)^2 - k^2 - q^2\). To simplify with the denominator we also need to add and subctract the mass \((k+q)^2 - m^2 - k^2 -q^2 +m^2\) so that we get 
+    \begin{align}
+        \int \frac{d^dk}{(2\pi)^d} \frac{2k\cdot q}{\mcD_1\mcD_2} =  A_0 -A_0 -q^2 B_{00} = -q^2B_{00}
+    \end{align}
+\end{enumerate}
+
+Using now this simple set of rules we can write \ref{eq:photonscalarselfenergy} as
+
+\begin{align}
+    i\Pi(q^2)(d-1)q^2 &= -4e^2(A_0 - m^2 B_{00}) +2e^2(2-d)q^2B_{00} +4e^2m^2 B_{00} \notag \\ 
+    &= -4e^2[A_0 + (m^2 + (d/2-1)q^2)B_{00}]
+\end{align}
+
+The scalar feynman integral are now easy to solve: the only formula we really have to apply is 
+
+\begin{align}
+    \label{eq:scalarfeynmanintegral}
+    \int \frac{d^dk}{(2\pi)^d}\frac{1}{(k-\Delta)^n} = -i\frac{\Delta^{d/2-n}}{(4\pi)^{d/2}}\frac{\Gamma(n-d/2)}{\Gamma(n)}
+\end{align}
+
+This gives 
+
+\begin{align}
+    A_0 = \int \frac{d^d k}{(2\pi)^d}\frac{1}{(k^2-m^2)} = -i \frac{m^2}{(4\pi)^2} \left(\frac{4\pi\mu^2}{m^2}\right)^{\eps} \Gamma(-1+\eps) 
+\end{align}
+
+For \(B_{00}\) instead we have to introduce a Feynman parameter: 
+
+\begin{align}
+    B_{00} &= \int \frac{d^d k }{(2\pi)^d}\frac{1}{[k^2-m^2][(k+q)^2 - m^2]} \notag \\ 
+    &= \int_0^1 dx \int \frac{d^dk}{(2\pi)^d}\frac{1}{[2xk\cdot q + xq^2 + k^2 -m^2]^2} \notag \\ 
+    &= \int_0^1 dx \int \frac{d^d k'}{(2\pi)^2}\frac{1}{[(k')^2 - \Delta]^2}, \quad k' = k +xq, \quad \Delta = m^2 - x(1-x)q^2
+\end{align}
+
+And again, using \ref{eq:scalarfeynmanintegral} this time with \(n=2\), we get  
+
+\begin{align}
+    B_{00} = -i\int_0^1 dx  \frac{1}{(4\pi)^2}\left( \frac{4\pi\mu^2}{\Delta} \right)^\eps \Gamma(\eps)
+\end{align}
+
+We can expand \(A_0, B_{00}\) up to \(o(\eps^0)\): 
+
+\begin{align}
+    &A_0 = \frac{im^2}{(4\pi)^2}\left( \frac{1}{\eps} + 1 - \gamma_E + \log\left( \frac{4\pi\mu^2}{m^2} \right) \right) \notag \\ 
+    &B_{00} = -i\int_0^1 dx \frac{1}{(4\pi)^2}\left(\frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu^2}{\Delta} \right) \right)
+\end{align}
+
+To compute \(\Pi(q^2)\) we need to evaluate, among other things, \(A_0 + m^2 B_{00}\): up to \(o(\eps^0)\), we find: 
+
+In the end, one finds the result 
+
+\begin{align}
+    \Pi_2(q^2) &= -\frac{8e^2}{(4\pi)^{d/2}}\Gamma(2-d/2)\int_0^1 dx \Delta^{d/2-2} x(1-x) \notag \\ 
+    &= -\frac{2\alpha}{\pi}\int_0^1 dx x(1-x)\left( \frac{2}{\eps} - \log(\Delta) - \gamma_E + \log(4\pi) \right)
+\end{align}
+
+In DR, a massless factor times a \(1/\eps\) pole means the divergence is logaritmic. This is in contrast to the sdof \(D = 2\). This is an example of WI making the divergences less severe. 
+
+\subsection{Counterterms for QED}
+
+Consider then 
+
+\begin{align}
+    \mcL_{\text{QED}} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \bar{\psi}(i\slashed{\partial} - m_0)\psi - e_0\bar{\psi}\gamma^\mu \psi A_\mu  
+\end{align}
+
+Rescale the fields with \(\psi = \sqrt{Z_2}\psi_r, \, A^\mu = \sqrt{Z_3}A^\mu_r\), with \(Z_3 = \frac{1}{1-\Pi(0)}\). Then the lagrangian is 
+
+\begin{align}
+    \mcL = &-\frac{1}{4}F_{\mu\nu, r}F^{\mu\nu}_r + \bar{\psi}_r (i\slashed{\partial} - m)\psi_r - e\bar{\psi}_r \gamma^\mu \psi_r A^\mu_r \notag \\ 
+    &-\frac{1}{4}\delta_3 (F_{\mu\nu, r}F^{\mu\nu}_r) + \bar{\psi}_3 (i\delta_2 \slashed{\partial} -\delta m)\psi_r - e\delta_1 \bar{\psi}_r \gamma^\mu \psi_r A_\mu
+\end{align}
+
+where we explicitly splitted the physical lagrangian and the counterterms. We need now to give renormalization conditions to fix the counterterms. We define the physical coupling \(e\) as the electric charge measured at high distances. We call the sum of all contribution to the electron propagator \(-i\Sigma(\slashed{p})\), the sum of all 1PI correction to the photon propagator \(i\Pi^{\mu\nu}(q^2)\), and lastly the amputated corrections to the 3 point function \(-ie\Gamma(p, p')\). With this language, we require: 
+
+\begin{enumerate}
+    \item Physical mass of the electron should be at \(m\), so \(\Sigma (\slashed{p} = m) = 0\).  
+    \item The residue of the propagator should be 1 at the physical mass, so \(\frac{d}{d\slashed{p}}\Sigma(\slashed{p})\biggr|_{\slashed{p} = m} = 0 \)
+\end{enumerate}
+
+
+
 
 \end{document}
+
+
+
 
  
