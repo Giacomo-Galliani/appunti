@@ -396,7 +396,17 @@ where we explicitly splitted the physical lagrangian and the counterterms. We ne
 \begin{enumerate}
     \item Physical mass of the electron should be at \(m\), so \(\Sigma (\slashed{p} = m) = 0\).  
     \item The residue of the propagator should be 1 at the physical mass, so \(\frac{d}{d\slashed{p}}\Sigma(\slashed{p})\biggr|_{\slashed{p} = m} = 0 \)
+    \item The same should hold for the photon propagator, so  \(\Pi(q^2 =0) = 0\) 
+    \item We fix the electric charge so that \(-ie\Gamma^\mu (p'-p =0) = -ie\gamma^\mu\)
 \end{enumerate}
+
+Of course the tecnical problem of writing this conditions as equations for the counterterms is the computation of the various contributions \(\Pi^{\mu\nu}, \, \Sigma, \, \Gamma^\mu\) at \(n\)-loop. The plan is explain the procedure for 1-loop, and lastly to give some informations on how to deal with higher loops. 
+
+We already computed the fermion self-energy at one loop, and it's given by 
+
+\begin{align}
+    i\Sigma_2(\slashed{p}) = -\frac{ie^2}{(4\pi)^{d/2}}\Gamma(2-d/2)\int_0^1 dx [(1-x)m^2 + x\mu^2 - x(1-x)p^2]^{-2+d/2}(4 - 2x - 2\eps(1-x)) 
+\end{align}
 
 
 
