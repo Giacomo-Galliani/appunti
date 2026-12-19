@@ -25,6 +25,65 @@
 \tableofcontents
 \pagebreak
 
+\chapter{Analitic properties of amplitudes}
+
+Recall the LSZ reduction formula: 
+
+\begin{align}
+    \prod_i^{n} \int d^4x_i e^{-k_i \cdot x_i}\prod_j^m d^4y_j e^{i p_j \cdot y_j} \Braket{\Omega | T \left\{ \phi(x_1)\ldots \phi(y_m) \right\} | \Omega} = \notag \\ \left( \prod_i^n \frac{i \sqrt{Z}}{k_i^2 - m^2 + i\eps} \right)\left( \prod_j^m \frac{i \sqrt{Z}}{p_j^2 - m^2 + i\eps} \right)\braket{\vec{p}_1, \ldots, \vec{p}_m | iT | \vec{k}_1, \ldots, \vec{k}_n}
+\end{align}
+
+Now the lagrangian that I can write are far from being completely general: they must respect lorentz invariance, they have to be renormalizable. Can we deduce something for the LSZ formula from this conditions alone? 
+
+Before we do that, let's take a step back, and consider again \(\phi^4\) theory. This is a scalar theory with interaction lagrangian \(\mcL_{\text{int}} = -\frac{\lambda}{4!}\phi^4\). We saw last semester that it is a renormalizable theory, and we computed it's counterterms, at one loop level. 
+
+So we can safely study \(\phi_1 \phi_2 \to \phi_3 \phi_4\) amplitude at one loop level. The diagrams are given in fig \ref{}. The loop diagrams are related by crossing symmetry. We focus on the \(s\)-channel one. Let \(p = p_1+p_2\):  
+
+\begin{align}
+    i \mcM_s (p^2) &= \int \frac{d^d \ell}{(2\pi)^d}(-i\lambda)^2 \left(\frac{i}{\ell^2 - m^2} \right)\left( \frac{i}{(\ell + p)^2 - m^2} \right), \quad d = 4-2\eps \notag \\ 
+    &= \lambda^2 \int \frac{d^d\ell}{(2\pi)^d}\frac{1}{[\ell^2 - m^2][(\ell+p)^2 - m^2]}
+\end{align}
+
+To separate the denominators one introduces a Feynman parameter \(x\): 
+
+\begin{align}
+    i\mcM_s(p^2) &= \lambda^2 \int_0^1 dx \int \frac{d^d\ell}{(2\pi)^d}\frac{1}{[(1-x)(\ell^2 - m^2) + x[(\ell+p)^2 -m^2]]^2} = \notag \\ 
+    &= \lambda^2 \int_0^1 dx \int \frac{d^d\ell}{(2\pi)^d} \frac{1}{[(\ell+xp)^2 + p^2x(1-x) - m^2]^2}
+\end{align}
+
+One than shifts the integration variable, wick rotates, and write the integrand to match the euler beta function definition, to obtain 
+
+\begin{align}
+    i\mcM_s (p^2) &= \frac{i\lambda^2}{(4\pi)^{d/2}}\frac{\Gamma(2-d/2)}{\Gamma(2)}\int_0^1 dx [m^2 - p^2x(1-x)]^{-2+d/2} \notag \\ 
+    &= \frac{i \lambda^2}{(4\pi)^{2-\eps}}\Gamma(\eps) \int_0^1 dx [m^2 - p^2x(1-x)]^{-\eps}
+\end{align}
+
+Since \(\Gamma(\eps) = \frac{\Gamma(1+\eps)}{\eps}\), it's clear that the function contains a pole in \(\eps\), as \(\Gamma(1) =1\). 
+
+Let's investigate further the analitic properties of this function. First expand the integrand in powers of \(\eps\), 
+
+\begin{align}
+    i\mcM_s (p^2) = \frac{i\lambda^2}{(4\pi)^{d/2}}\frac{\Gamma(2-d/2)}{\Gamma(2)}\int_0^1 dx [1 - \eps\log(m^2 + p^2 x(1-x)) + o(\eps^2)]
+\end{align}
+
+Since \(x \in [0, 1] \implies 0 \leq x(1-x) \leq 1\). Then we have two possibilities: 
+
+\begin{enumerate}
+    \item if \(p^2 < 0\): then \(m^2 - p^2 x(1-x) >0\), so \(\mcM(p^2)\) is always real. 
+    \item if \(p^2 > 0\): then the argument of the log can be both negative and positive. It is zero at the points \(x^\star_{\pm} = \frac{1}{2} + \frac{1}{2}\sqrt{1 - \frac{4m^2}{p^2}}\). This is intresting because there are other two scenarios: 
+    \begin{enumerate}
+        \item if \(p^2 < 4m^2\) then \(x^\star_\pm\) are imaginary, and since our integration is over \([0, 1]\) and in particular is a subset of the real line, they don't bother us. 
+        \item If \(p^2 > 4m^2\), then \(0 < x^\star_- < x^\star_+ < 1\), so the argument of the log becomes negative in the integration region, and \(\mcM\) might develop a non-vanishing imaginary part. 
+    \end{enumerate}
+\end{enumerate}
+
+Let's check the value of this imaginary part: 
+
+
+
+
+
+
 \chapter{Spontaneous symmetry braking}
 
 \section{Complications: one loop corrections in the linear sigma model}
@@ -527,8 +586,56 @@ Instead, writing \(F_1(q^2) = 1 + \delta F_1\), where \(\delta F_1\) are the loo
 
 Starting at two loops, the superficial degree of freedom is not anymore a great asset. Most of diagrams contain divergent subdiagrams. On the other end, the simplest cases, e.g. when self-energy subdiagrams are inserted on a tree level diagram, those cancel right away with the counterterm feynman diagrams. 
 
-Instead, the new difficult task is deal with diagrams where loops overlap. See e.g. fig \ref{}. 
+Instead, the new difficult task is deal with diagrams where loops overlap. See e.g. fig \ref{fig:twoloopselfenergyphoton}. Call \(x, y, z, w\) the vertex spacetime points. In the limit where \(k_2 \to \infty\) the points \(x, y, z\) get very close, and \(w\) is instead far away. Then this can be seen as a 1 loop vertex correction, at the spacetime coordinate \(x\): after integrating over \(k_2\) we expect then the result to be \(\propto \log(\Lambda^2)\). If we also integrate over \(k_1\), we get 
 
+\begin{align} 
+    \Pi_2(q^2) \approx \log(\Lambda^2) + \log(q^2) \approx (\log(\Lambda^2) + \log(q^2))\log(\Lambda^2)
+\end{align}
+
+The contribution \(\log^2(\Lambda^2)\) comes from the region where both \(k_1, k_2\) are large. Instead, the factor \(\log(\Lambda^2)\log(q^2)\) comes from the region where \(k_2\) is large, while \(k_1\) is small. 
+
+\begin{figure}
+    \caption{Example of a diagram with overlapping loops that contributes to two loop photon self-energy}
+    \label{fig:twoloopselfenergyphoton}
+    \begin{center}
+        \begin{tikzpicture}
+            \begin{feynman}
+                \vertex(a); 
+                \vertex [right = of a] (b); 
+                \vertex [above right = of b] (c); 
+                \vertex [below right = of b] (d); 
+                \vertex [below right = of c] (e);
+                \vertex [right = of e] (f);
+                \diagram{
+                    (a) -- [boson] (b);
+                    (b) --  [fermion, half left] (e) -- [fermion, half left] (b);
+                    (e) -- [boson] (f); 
+                    (c) -- [boson] (d); 
+                };   
+            \end{feynman}
+        \end{tikzpicture}
+    \end{center}
+\end{figure}
+
+The idea of the SDOF was that the amplitudes where polynomials in \(q\). This is clearly not the case anymore: we call the terms that are polynomials \emph{local divergences}. Instead, the other are \emph{non-local}. After careful considerations, one finds that non-local divergences cancel out with one-loop diagrams, containing vertex counterterms.
+
+Lastly, the local divergences are canceled by counterterms in tree level diagrams, fixing the next order value of them in perturbation theory. This is garanteed to hold in any renormalizable QFT. The precise statement is the following, and goes by the name of BPHZ theorem: 
+
+\clm{}{}{
+    For any renormalizable QFT, all divergences corrisponding to superficially divergent amplitudes are removed by counterterms, at every loop order. 
+}
+
+The latter is almost the definition of a renormalizable theory. In contrast, a non-renormalizable QFT requires the addition of extra counterterms, at each perturbative order. 
+
+\section{Renormalization ad SSB}
+
+Consider again the linear sigma model, given by 
+
+\begin{align}
+    \mcL = \frac{1}{2}(\partial_\mu \phi_i)^2 + \frac{1}{2}\mu^2 \phi_i^2 - \frac{\lambda}{4!}[\phi_i^2]^2, \quad i = 1, \ldots, N
+\end{align}
+
+Where \(\phi_i\) are real valued fields. As we previously saw, we can expand the 
 
 
 
