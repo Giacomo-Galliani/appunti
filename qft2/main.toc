@@ -8,4 +8,5 @@
 \contentsline {section}{\numberline {2.2}Renormalization of QED}{6}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}One loop photon self-energy - in detail}{8}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Counterterms for QED}{10}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Some details on higher order corrections}{13}{subsection.2.2.3}%
 \contentsfinish 

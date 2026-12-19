@@ -400,18 +400,142 @@ where we explicitly splitted the physical lagrangian and the counterterms. We ne
     \item We fix the electric charge so that \(-ie\Gamma^\mu (p'-p =0) = -ie\gamma^\mu\)
 \end{enumerate}
 
-Of course the tecnical problem of writing this conditions as equations for the counterterms is the computation of the various contributions \(\Pi^{\mu\nu}, \, \Sigma, \, \Gamma^\mu\) at \(n\)-loop. The plan is explain the procedure for 1-loop, and lastly to give some informations on how to deal with higher loops. 
+Of course the technical problem of writing this conditions as equations for the counterterms is the computation of the various contributions \(\Pi^{\mu\nu}, \, \Sigma, \, \Gamma^\mu\) at \(n\)-loop. The plan is explain the procedure for 1-loop, and lastly to give some informations on how to deal with higher loops. 
 
 We already computed the fermion self-energy at one loop, and it's given by 
 
 \begin{align}
-    i\Sigma_2(\slashed{p}) = -\frac{ie^2}{(4\pi)^{d/2}}\Gamma(2-d/2)\int_0^1 dx [(1-x)m^2 + x\mu^2 - x(1-x)p^2]^{-2+d/2}(4 - 2x - 2\eps(1-x)) 
+    i\Sigma_2(\slashed{p}) = -\frac{ie^2}{(4\pi)^{d/2}}\Gamma(2-d/2)\int_0^1 dx [(1-x)m^2 + x\mu^2 - x(1-x)p^2]^{-2+d/2}[(4 - 2\eps)m - 2\eps(1-\eps)x\slashed{p}] 
 \end{align}
+
+Then, the full contribution to the two point fermion function at one loop at \(\slashed{p} = m\) is given by 
+
+\begin{align}
+    -i\Sigma(\slashed{p} = m) = -i\Sigma_2(\slashed{p} = m) + i(m\delta_2 - \delta_m) = 0 
+\end{align}
+
+Where we also applied the renormalization condition. The two counterterms must therefore obey 
+
+\begin{align}
+    m\delta_2 - \delta_m = \Sigma_2(m) = \frac{e^2m}{(4\pi)^{d/2}}\Gamma(2-d/2)\int_0^1 dx \frac{4-2x-2\eps(1-x)}{[(1-x)^2m^2 + x\mu^2]^{2-d/2}}
+\end{align}
+
+Instead, the second renormalization condition tells us 
+
+\begin{align}
+    \frac{d}{d\slashed{p}}\Sigma(\slashed{p})\biggr|_{\slashed{p} = m} = 0 \implies \delta_2 = \frac{d}{d\slashed{p}}\Sigma_2(m)
+\end{align}
+
+The two conditions the fix completely \(\delta_2, \delta_m\). 
+
+We now consider the third requirement, that \(\Pi(q^2 = 0) = 0\). The result for the photon self-energy from previous computation gived 
+
+\begin{align}
+    \Pi_2(q^2) = -\frac{e^2}{(4\pi)^{d/2}}\int_0^1 dx \frac{\Gamma(2-d/2)8x(1-x)}{(m^2)^{2-d/2}}
+\end{align}
+
+So 
+
+\begin{align}
+    \delta_3 = - \frac{e^2}{(4\pi)^{d/2}}\Gamma(2-d/2)\int_0^1 \frac{8x(1-x)}{(m^2)^{2-d/2}}
+\end{align}
+
+Lastly, we consider the fourth renormalization conditions, that involves the tree point function. At LO, \(\Gamma^\mu = \gamma^\mu\), but what happens at NLO? 
+
+Before using our standard techniques to compute it, let's first think about what form can \(\Gamma^\mu\) take. We will make some arguments that involve the symmetries of QED, so the following discussion actually holds at \emph{every order} in perturbation theory.
+
+First, \(\Gamma^\mu\) has a vector index: this can come from \(\gamma^\mu, p^\mu, p'^{\mu}\). This means that we can write 
+
+\begin{align}
+    \Gamma^\mu = A\gamma^\mu + B(p+p')^\mu + C(p-p')^\mu
+\end{align}
+
+At priori, we should also include terms that involve the \(\gamma^5\) matrix. We don't because parity is a symmetry of QED. 
+
+Another symmetry of QED is of course the gauge \(U(1)\) symmetry, that at the level of the amplitude is made explicit by the Ward identity. So \(q_\mu \Gamma^\mu = 0\) must hold, with \(q = p-p'\), the momentum of the photon. This implies 
+
+\begin{align}
+    0 = A\slashed{q} + B (p^2 - (p')^2) + C(p-p')^2 
+\end{align}
+
+The second term is zero, as the fermion are on-shell, and of course have the same mass. Also the first term is zero once evaluated inside spinors, as can be seen using Dirac's equation: 
+
+\begin{align}
+    A \bar{u}\slashed{q} U = A \bar{u}(\slashed{p'} - \slashed{p}) u = 0 
+\end{align}
+
+So we find we have to set \(C = 0\). We get 
+
+\begin{align}
+    \Gamma^\mu = A(1^2)\gamma^\mu + B(q^2)(p+p')^\mu
+\end{align}
+
+or we can also write 
+
+\begin{align}
+    \Gamma^\mu = F_1(q^2)\gamma^\mu + \frac{\sigma^{\mu\nu}q_\nu}{2m}F_2(q^2)
+\end{align}
+
+where \(F_1, F_2\) are called form factors, as all scalar functions in multi-loop computations. At LO, \(F_1 = 1, F_2 = 0\). At NLO? 
+
+We have to consider the vertex correction, see fig \ref{fig:QED1loopvertexcorrection}. 
+
+\begin{figure}
+    \caption{One loop vertex correction}
+    \label{fig:QED1loopvertexcorrection}
+    \begin{center}
+        \begin{tikzpicture}
+            \begin{feynman}
+                \vertex (a); 
+                \vertex [right = of a] (b); 
+                \vertex [below right = of b] (c); 
+                \vertex [right = of c] (d); 
+                \vertex [below left = of c] (e); 
+                \vertex [left = of e] (f); 
+                \diagram{
+                    (a) -- [fermion] (b) -- [fermion] (c) -- [fermion] (e) -- [fermion] (f); 
+                    (b) -- [boson] (e); 
+                    (c) -- [boson] (d); 
+                }; 
+            \end{feynman}
+        \end{tikzpicture}
+    \end{center}
+\end{figure}
+
+First, notice that as our renormalization condition evaluates the vertex function at \(q^\mu =0\), then it's clear that the renormalization procedure is only applied at \(F_1\), not on \(F_2\). This is not, however, a problem: the factor \(F_2\) cannot contain any divergence: the amputated amplitude must be a polynomial in the external momenta, with the degree not larger than the superficial degree of divergence (in the present case zero), at least when multiplying the most divergent contribution. This means that \(F_2\) is finite, at all order in perturbation theory. Explicit computation hold the following results for both \(F_1, F_2\): 
+
+\begin{align}
+    8F_1(q^2)  = \frac{e^2}{(4\pi)^{d/2}}\int_0^1 dx dy dz \delta(x+y+z-1) \times \notag \\ 
+    \left[ \frac{\Gamma(2-d/2)}{\Delta^{2-d/2}}\frac{(1-\eps)^2}{2} + \frac{\Gamma(3-d/2)}{\Delta^{3-d/2}}q^2[2(1-x)(1-y) -2\eps xy] + m^2[2(1-4z+z^2) - 2\eps (1-z^2)]\right]
+\end{align}
+
+\begin{align}
+    F_2(q^2) = \frac{\alpha}{2\pi}\int_0^1 dx dy dz \delta(x+y+z-1)\left[ \frac{2m^2z(1-z)}{m^2(1-z^2) - q^2 xy} \right]
+\end{align}
+
+The latter takes a very easy and elegant form when evaluated at \(q^2 = 0\): 
+
+\begin{align}
+    F_2(q^2 = 0) = \frac{\alpha}{2\pi}\int_0^1 dx dy dz \delta(x+y+z-1)\frac{2z}{1+z} = \frac{\alpha}{2\pi} 
+\end{align}
+
+This is the famous anomalous magnetic moment of the electron: it was one of the early success of QED, and it is also one of the most tested quantities in the history of physics. At the theoretical side, it has been computed up to 6 loops. 
+
+Instead, writing \(F_1(q^2) = 1 + \delta F_1\), where \(\delta F_1\) are the loop corrections, the renormalization condition is just \(\delta_1 = - \delta F_1(q^2 = 0)\). This concludes the one loop renormalization of QED. 
+
+\subsection{Some details on higher order corrections}
+
+Starting at two loops, the superficial degree of freedom is not anymore a great asset. Most of diagrams contain divergent subdiagrams. On the other end, the simplest cases, e.g. when self-energy subdiagrams are inserted on a tree level diagram, those cancel right away with the counterterm feynman diagrams. 
+
+Instead, the new difficult task is deal with diagrams where loops overlap. See e.g. fig \ref{}. 
 
 
 
 
 \end{document}
+
+
+
 
 
 
