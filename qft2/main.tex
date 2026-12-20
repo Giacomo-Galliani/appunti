@@ -27,6 +27,8 @@
 
 \chapter{Analitic properties of amplitudes}
 
+\section{The optical theorem}
+
 Recall the LSZ reduction formula: 
 
 \begin{align}
@@ -72,12 +74,62 @@ Since \(x \in [0, 1] \implies 0 \leq x(1-x) \leq 1\). Then we have two possibili
     \item if \(p^2 < 0\): then \(m^2 - p^2 x(1-x) >0\), so \(\mcM(p^2)\) is always real. 
     \item if \(p^2 > 0\): then the argument of the log can be both negative and positive. It is zero at the points \(x^\star_{\pm} = \frac{1}{2} + \frac{1}{2}\sqrt{1 - \frac{4m^2}{p^2}}\). This is intresting because there are other two scenarios: 
     \begin{enumerate}
-        \item if \(p^2 < 4m^2\) then \(x^\star_\pm\) are imaginary, and since our integration is over \([0, 1]\) and in particular is a subset of the real line, they don't bother us. 
+        \item if \(p^2 < 4m^2\) then \(x^\star_\pm\) are imaginary, and since our integration is over \([0, 1]\), in particular is a subset of the real line, they don't bother us. 
         \item If \(p^2 > 4m^2\), then \(0 < x^\star_- < x^\star_+ < 1\), so the argument of the log becomes negative in the integration region, and \(\mcM\) might develop a non-vanishing imaginary part. 
     \end{enumerate}
 \end{enumerate}
 
-Let's check the value of this imaginary part: 
+Let's check the value of this imaginary part: from the discussion above, it's given by 
+
+\begin{align}
+    \text{Im}(\mcM(p^2)) = -\lambda^2\frac{\Gamma(1+\eps)}{(4\pi)^{2-\eps}}\int_{x^\star_-}^{x^\star_+} dx \text{Im}\left( \log\left( m^2 - p^2x(1-x) \right) \right) \Theta(p^2 - 4m^2)
+\end{align}
+
+
+The feynman prescription is always understood: of course the imaginary part of \(\log(z)\) is arg\((z)\), so \(\text{Im}\left( \log\left( m^2 - p^2x(1-x) \right) \right) = -\pi\). We get then 
+
+\begin{align}
+    \text{Im}(\mcM(p^2)) = -\lambda^2 \frac{\Gamma(1+\eps)}{(4\pi)^{2-\eps}}(-\pi)\int_{x^\star_-}^{x^\star_+} dx \Theta(p^2 - 4m^2) 
+\end{align}
+
+So, taking the limit \(\eps \to 0\), we finally get 
+
+\begin{align}
+    \text{Im}(\mcM(p^2)) = \frac{\lambda^2}{(4\pi)^2}\Theta(p^2 - 4m^2) \pi \sqrt{1 - \frac{4m^2}{p^2}}
+\end{align}
+
+We will come back later to this result. 
+
+Notice also that one can write \(s = p^2 + i0\): then, 
+
+\begin{align}
+    i\mcM (s) = i\lambda^2 \frac{\Gamma(1+\eps)}{(4\pi)^{2-\eps}}\int_0^1 dx \left[ \frac{1}{\eps} - \log(m^2 - sx(1-x)) \right] + o(\eps)
+\end{align}
+
+Since now the log is a complex function of a complex variable, it has a branch cut.  
+
+Let's go back to scattering matrix \(S\). We saw that from probability conservation, \(S S^\dagger = 1\). If we write \(S = I + iT\), then this means that 
+
+\begin{align}
+    i(T-T^\dagger) = T^\dagger T
+\end{align}
+
+Let's say we evaluate this between the following states: 
+
+\begin{align}
+    \Braket{p_1 p_2 | i(T-T^\dagger)| k_1 k_2} &= \Braket{p_1 p_2 | TT^\dagger| k_1 k_2} \notag \\ 
+    &= \sum_n \left( \prod_i^n \frac{d^3q_i}{(2\pi)^3 2E_{q_i}} \right) \mcM (k_1 k_2 \to \left\{ q \right\}) \times \notag \\ 
+    &\quad \mcM^\star (p_1 p_2 \to \left\{ q \right\})(2\pi)^8 \delta^4(k_1 + k_2 - \left\{ q_i \right\})\delta^4(p_1 + p_2 - \left\{ q_i \right\})
+\end{align}
+
+
+
+
+
+
+
+
+
 
 
 
