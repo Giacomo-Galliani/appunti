@@ -95,6 +95,7 @@ The feynman prescription is always understood: of course the imaginary part of \
 So, taking the limit \(\eps \to 0\), we finally get 
 
 \begin{align}
+    \label{eq:imaginaryamplitudephi4}
     \text{Im}(\mcM(p^2)) = \frac{\lambda^2}{(4\pi)^2}\Theta(p^2 - 4m^2) \pi \sqrt{1 - \frac{4m^2}{p^2}}
 \end{align}
 
@@ -122,13 +123,92 @@ Let's say we evaluate this between the following states:
     &\quad \mcM^\star (p_1 p_2 \to \left\{ q \right\})(2\pi)^8 \delta^4(k_1 + k_2 - \left\{ q_i \right\})\delta^4(p_1 + p_2 - \left\{ q_i \right\})
 \end{align}
 
+Where in the second line we rewrote the RHS inserting a partition of unity. At this point we can rewrite the deltas as \(\delta^4(k_1 + k_2 - \left\{ q_i \right\})\delta^4(p_1 + p_2 - \left\{ q_i \right\}) = \delta^4 (p_1 + p_2 - k_1 - k_2)\delta^4 (k_1 + k_2 - \left\{ q_i \right\})\). Also, the RHS can be written in terms of amplitudes of course:
 
+\begin{align}
+    \braket{p_1 p_2 |i(T-T^\dagger) | k_1 k_2} = (2\pi)^4\delta^4(p_1 + p_2 - k_1 - k_2)[i\mcM (p_1 p_2 \to k_1 k_2) -i \mcM^*(k_1 k_2 \to p_1 p_2)]
+\end{align}
 
+When equating the two expression then the overall delta factors cancel out and we find 
 
+\begin{align}
+    i\mcM (p_1 p_2 \to k_1 k_2) -i \mcM^*(k_1 k_2 \to p_1 p_2) = \sum_n \left( \prod_i^n \frac{d^3q_i}{(2\pi)^3 2E_{q_i}} \right) \mcM (k_1 k_2 \to \left\{ q \right\}) \mcM^\star (p_1 p_2 \to \left\{ q \right\})(2\pi)^4 \delta^4(k_1 + k_2 - \left\{ q_i \right\})
+\end{align}
 
+The LHS contains an amplitude squared if we consider \emph{forward scattering} i.e. a process where \(\ket{k_1 k_2}\) and \(\ket{p_1 p_2}\) are identical states. Indeed, making this substitution we get 
 
+\begin{align}
+    2\text{Im}(\mcM(k_1 k_2 \to k_1 k_2)) = \sum_n \prod_{i=1}^n \int \frac{d^3 q_i}{(2\pi)^3} \frac{1}{2E_{q_i}} |\mcM (k_1 k_2 \to \left\{ q_i \right\})|^2 (2\pi)^d \delta^4(k_1 + k_2 - \left\{ q_i \right\})
+\end{align}
 
+RHS now looks a lot like a cross section. Recall that a full cross section for an initial state \(\ket{k_a k_b}\) going into the final state \(\ket{q_i}\) is given by 
 
+\begin{align}
+    \sigma = \underbrace{\frac{1}{2E_a  2 E_b |v_a - v_b|}}_{\text{flux factor}} \prod_i \int \frac{d^3 q_i}{(2\pi)^3}\frac{1}{2E_{q_i}}|\mcM (k_a k_b \to \left\{ q_i \right\})|^2 (2\pi)^4 \delta^4(k_1 + k_2 - \left\{ q_i \right\})
+\end{align}
+
+So the RHS of our equation is actually \(\sigma(k_1 k_2 \to \text{anything})\), up to the flux factor. Note that this is given by a simple expression in the CM frame, \(4 E_{cm}|\vec{k}_{cm}|\) where \(E_{cm}\) is the center of mass energy, and \(\vec{k}_{cm}\) the momentum of one initial state particle in the cm frame. So we found 
+
+\begin{align}
+    \text{Im}(\mcM (k_1 k_2 \to k_1 k_2)) = 2 E_{cm}|\vec{k}_{cm}|\sigma(k_1 k_2 \to \text{anything})
+\end{align}
+
+This is clearly an interesting result because an amplitude is much simpler to compute than a full cross section. 
+
+We would like to test this result, e.g. in a simple theory like \(\phi^4\). We already computed the imaginary part of the amplitude (see \ref{eq:imaginaryamplitudephi4}). Instead, we need to check the RHS. Since eq. \ref{eq:imaginaryamplitudephi4} is valid up to \(o(\lambda^2)\), we must compute the cross section at LO in perturbation theory \footnote{Not once during the derivation I mentioned perturbation theory, so in principle the optical theorem is an exact statement about that relates the amplitude and the cross section. However in practice one can compute the RHS or the LHS only using a pertubative expansion}. The amplitude is simply 
+
+\begin{align}
+    i\mcM (k_1 k_2 \to p_1 p_2) = -i\lambda
+\end{align}
+
+The only difficult part is therefore the final state phase space, that's given by 
+
+\begin{align}
+    \int \frac{d^3 p_3}{(2\pi)^3 2E_3}\frac{d^3 p_4}{(2\pi)^3 2E_4}(2\pi)^4 \delta^4(k_1 + k_2 - p_1 - p_2)
+\end{align}
+
+In the CM frame, the computation is simple as \(k_1 + k_2 = (\sqrt{s}, 0)\). The integration over \(d^3p_4\) can then performed trivially ma,king the substitution \(\vec{p}_4 = - \vec{p}_3\). Since their mass is the same, this also means that \(E_4 = E_3\). So we end up with 
+
+\begin{align}
+    \int \frac{d^3 p_3}{(2\pi)^2 4 E_3^2}\delta(\sqrt{s} - 2E_3)
+\end{align}
+
+Now we continue by going in spherical coordinates, and also using \(\delta(\sqrt{s} - 2E_3) = \delta(E_3 - \sqrt{s}/2)/2\), we get 
+
+\begin{align}
+    &\int \frac{d\Omega_2}{(2\pi)^2}\int \frac{d |\vec{p}_3| |\vec{p}_3|^2}{8E_3^2}\delta(E_3 - \sqrt{s}/2) = \int_0^{\infty} \frac{d|\vec{p}_3| |\vec{p}_3|^2}{8\pi E_3^2}\delta(E_3 - \sqrt{s}/2)
+\end{align}
+
+The last step is to change the variable of integration, from  \(|\vec{p}_3| = \sqrt{E_3^2 - m^2} \to E_3\). Clearly, \(d|\vec{p}_3| = \frac{E_3 dE_3}{\sqrt{E_3^2 - m^2}}\) so we find 
+
+\begin{align}
+    \int \frac{dE_3 \sqrt{E_3^2 - m^2}}{8\pi E_3 }\delta(E_3 - \sqrt{s}/2) = \frac{2\sqrt{s/4 -m^2}}{8\pi \sqrt{s}} = \frac{\sqrt{1 - \frac{4m^2}{s}}}{8\pi}
+\end{align}
+
+So the cross section is 
+
+\begin{align}
+    \sigma = \frac{\lambda^2}{16\pi}\sqrt{1 - \frac{4m^2}{s}}\frac{1}{4 E_{cm} |\vec{k}_{cm}|}
+\end{align}
+
+And a straightforward confrontation with eq. \ref{eq:imaginaryamplitudephi4} confirms the optical theorem for \(\phi^4\) theory at \(o(\lambda^2)\). 
+
+If you followed all the steps you might point out that we only took the imaginary part of the \(s-\)channel amplitude, and we ignored completely the \(u, t\) channels. In general they must be added, but in our case they do not contribute. In fact, both \(t, u\) are negative and therefore both \(\mcM(u), \mcM(t)\) are real amplitudes. 
+
+Since we've now discovered how the imaginary part of the amplitude is linked to the cross section, we might want to develop ways to compute it more efficiently, maybe without performing the whole loop integrations. So we consider again 
+
+\begin{align}
+    i\mcM(p^2) = \frac{\lambda^2}{2}\int \frac{d^d \ell}{(2\pi)^d} \frac{i}{\ell^2 - m^2 + i0}\frac{i}{(p-\ell)^2 - m^2 + i0}
+\end{align}
+
+we'd like to extract the imaginary part of this amplitude, in the CM frame, where \(p^\mu = (p^0, 0), \, p^0 > 0\). 
+
+We consider than the integration over the \(\ell^0\) variable, in the complex plane, in the spirit of the residue theorem (we don't want to Wick rotate this time). The poles of the integrand are in the places where: 
+
+\begin{enumerate}
+    \item \(\ell^2 - m^2 + i0 = 0\), so where \(\ell_0 = \pm E_\ell \mp i0\), where \(E_\ell = \sqrt{m^2 + |\vec{\ell}|^2}\).
+    \item Also where \((p-\ell)^2 - m^2 + i0 = 0\). Using \((p-\ell)^2 = (p^0 - \ell^0)^2 - |\vec{\ell}|^2\), we get that those points are where \(\ell_0 = p_0 \pm E_\ell \mp i0\). 
+\end{enumerate}
 
 
 
