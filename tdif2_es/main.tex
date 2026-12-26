@@ -33,17 +33,38 @@ Si consideri un quark di massa \(m\), accopiato ai gluoni (i.e. un campo di gaug
 
 Dobbiamo calcolare la self energia, scrivendola nella forma \(\Sigma(p) = \slashed{p}\Sigma_V(p^2) + m\Sigma_S (p^2)\). Le regole di Feynman della teoria permettono un solo diagramma, dove si crea un gluone virtuale, perché il testo dice di considerare solo l'interazione con i gluoni, non con \(\gamma, Z\) (vedi figura \ref{}). La sua ampiezza è data da 
 
+\begin{figure}
+  \caption{Self energia ad un loop per \(q\)}
+  \label{fig:quarkselfenergyonelooop}
+  \begin{center}
+    \begin{tikzpicture}
+      \begin{feynman}
+        \vertex (a); 
+        \vertex [right = of a] (b); 
+        \vertex [right = of b] (c); 
+        \vertex [right = of c] (d); 
+        \diagram{
+          (a) -- [fermion, momentum = \(p\)] (b) -- [fermion, momentum' = \(k\)] (c) -- [fermion] (d); 
+          (c) -- [gluon, half right, momentum' = \(k-p\)] (b); 
+        }; 
+      \end{feynman}
+    \end{tikzpicture}
+  \end{center}
+\end{figure}
+
+
+
 \begin{align}
-  i\Sigma_g(p) = (-ig)^2 t^A_{ik} t^A_{kj} \int \frac{d^d k}{(2\pi)^d} \frac{i \gamma^\mu(\slashed{k} + m) (-ig_{\mu\nu})\gamma^\nu}{(k^2 - m^2 )[(k+p)^2]}
+  -i\Sigma(p) = (-ig)^2 t^A_{ik} t^A_{kj} \int \frac{d^d k}{(2\pi)^d} \frac{i \gamma^\mu(\slashed{k} + m) (-ig_{\mu\nu})\gamma^\nu}{(k^2 - m^2 )[(k-p)^2]}
 \end{align}
 
-Nota che nello scrivere la ampiezza abbiamo potuto prendere il propagatore del gluone nella forma semplice 
+Il calcolo è più agevole nel gauge di Feynman, ovvero prendendo
 
 \begin{align}
   D^{\mu\nu}(p^2) = -i\frac{g^{\mu\nu}}{p^2}
 \end{align}
 
-poiché attacandosi ad due linee fermioniche i termini \(\propto q^\mu q^\nu\) si cancellano automaticamente grazie all'equazione di Dirac. Per il fattore di colore, usiamo l'identità 
+La scelta del gauge è rilevante siccome la self energia è una ampiezza amputata, e quindi la sua espressione esplicita dipende dal gauge scelto. Per il fattore di colore, usiamo l'identità 
 
 \begin{align}
   t^A_{ik}t^A_{kj} = C_F \delta_{ij}
@@ -53,10 +74,10 @@ Infine, nota che l'algebra di clifford implica \(\gamma^\mu \gamma_\mu = d\), ol
 
 \begin{align}
   \label{eq:fermionselfenergygluon}
-  i\Sigma_g(p^2) = g^2 C_F \delta_{ij}\int \frac{d^d k}{(2\pi)^d} \frac{(d-2)\slashed{k} - dm}{(k^2 - m^2)((k+p)^2)}
+  -i\Sigma_g(p^2) = g^2 C_F \delta_{ij}\int \frac{d^d k}{(2\pi)^d} \frac{(d-2)\slashed{k} - dm}{(k^2 - m^2)((k-p)^2)}
 \end{align}
 
-Arrivati a questo punto, ci sono molti modi per ridurre l'integrale tensoriale in termini di integrali scalari. Scriviamo \(D_1 = k^2 - m^2, \, D_2 = (k+p)^2\). Usiamo due metodi e poi confrontiamo i risultati. Cominciamo usando un procedimendo alla Passarino-Veltman. Cominciamo considerando il termine proporzionale a \(\slashed{k}\): 
+Arrivati a questo punto, ci sono molti modi per ridurre l'integrale tensoriale in termini di integrali scalari. Scriviamo \(D_1 = k^2 - m^2, \, D_2 = (k-p)^2\). Usiamo due metodi e poi confrontiamo i risultati. Cominciamo usando un procedimendo alla Passarino-Veltman. Cominciamo considerando il termine proporzionale a \(\slashed{k}\): 
 
 \begin{align}
   g^2 C_F \delta_{ij}(d-2) \gamma_\mu \int \frac{d^d k}{(2\pi)^d} \frac{k^\mu}{D_1 D_2} = \slashed{p} B_1(p^2)
@@ -74,56 +95,57 @@ In questo modo è possibile risolvere l'equazione per \(B_1(p^2)\). Riscrivendo 
   \frac{g^2}{2} (d-2) C_F \delta_{ij} \int \frac{d^d k}{(2\pi)^d} \frac{2k\cdot p}{D_1 D_2} = p^2 B_1(p^2)
 \end{align}
 
-Per sbarazzarsi delle potenze di \(k\) al numeratore, è sufficiente riscrivere \(2k\cdot p = (k+p)^2 - k^2 - p^2 = (k+p)^2 -m^2 + m^2 - k^2 - p^2 = D_2 - D_1 -p^2 - m^2\): poiché l'integrale con denominatore \(D_2\) è nullo perché deve avere dimensione in massa 1 ma non ha scale\footnote{Equivalentemente, è possibile introdurre temporaneamente una massa fittizia \(\mu\), e alla fine del calcolo prendere il limite \(\mu \to 0\). Il risultato è identico ad \(I_1\), come si può vedere eseguendo un semplice cambio di variabile di integrazione, ed \(I_1 \to 0\) quando \(m \to 0\)}, si ottiene  
+Per sbarazzarsi delle potenze di \(k\) al numeratore, è sufficiente riscrivere \(2k\cdot p = -(k-p)^2 + k^2 + p^2 = -(k-p)^2 + k^2 -m^2 + m^2 + p^2 = -D_2 + D_1 +p^2 + m^2\): poiché l'integrale con denominatore \(D_2\) è nullo perché deve avere dimensione in massa 2 ma non ha scale\footnote{Equivalentemente, è possibile introdurre temporaneamente una massa fittizia \(\mu\), e alla fine del calcolo prendere il limite \(\mu \to 0\). Il risultato è identico ad \(I_1\), come si può vedere eseguendo un semplice cambio di variabile di integrazione, ed \(I_1 \to 0\) quando \(\mu \to 0\)}, si ottiene  
 
 \begin{align}
-  p^2B_1(p^2) = \frac{g^2}{2} (d-2) C_F \delta_{ij}\left[\int \frac{d^d k}{(2\pi)^d} \frac{1}{D_1} - (p^2 +m^2)\int \frac{d^d k}{(2\pi)^d} \frac{1}{D_1D_2}  \right] 
+  p^2B_1(p^2) = \frac{g^2}{2} (d-2) C_F \delta_{ij}\left[-\int \frac{d^d k}{(2\pi)^d} \frac{1}{D_1} + (p^2 +m^2)\int \frac{d^d k}{(2\pi)^d} \frac{1}{D_1D_2}  \right] 
 \end{align}
 
 La parte invece proporzionale a \(m\) in \ref{eq:fermionselfenergygluon} moltiplica già il secondo integrale scalare. Dobbiamo quindi calcolarci i due integrali: 
 
 \begin{align}
   &I_1 = \int \frac{d^d k}{(2\pi)^d} \frac{1}{k^2 -m^2} \notag \\ 
-  &I_2 =  \int \frac{d^d k}{(2\pi)^d} \frac{1}{(k^2 -m^2)(k+p)^2}
+  &I_2 =  \int \frac{d^d k}{(2\pi)^d} \frac{1}{(k^2 -m^2)(k-p)^2}
 \end{align}
 
 I due si integrano con tecniche standard, usando la rotazione di Wick e le solite formule, per il secondo anche i parametri di Feyman. Si trova dopodiché 
 
 \begin{align}
-  &I_1 = -\frac{i}{(4\pi)^2}m^2 \left( \frac{1}{\eps} + 1 - \gamma_E + \log\left(\frac{4\pi\mu_0^2}{m^2}  \right) \right), \notag \\ 
-  &I_2 = -\frac{i}{(4\pi)^2}\int_0^1 dx \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right), \quad \Delta = m^2(1-x) -x(1-x)p^2 
+  &I_1 = \frac{i}{(4\pi)^2}m^2 \left( \frac{1}{\eps} + 1 - \gamma_E + \log\left(\frac{4\pi\mu_0^2}{m^2}  \right) \right), \notag \\ 
+  &I_2 = \frac{i}{(4\pi)^2}\int_0^1 dx \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right), \quad \Delta = m^2(1-x) -x(1-x)p^2 
 \end{align}
 
 Equivalentemente, uno potrebbe partire da \ref{eq:fermionselfenergygluon} e introdurre subito i parametri di Feynman. Facendo così si troverebbe 
 
 \begin{align}
-  i\Sigma_g(p^2) = -g^2 C_F \delta_{ij} \int_0^1 dx \int \frac{d^d \ell}{(2\pi)^d} \frac{(d-2)x\slashed{p} + dm}{[\ell^2 - \Delta]^2}, \quad \Delta = m^2(1-x) - x(1-x)p^2
+  -i\Sigma(p^2) = g^2 C_F \delta_{ij} \int_0^1 dx \int \frac{d^d \ell}{(2\pi)^d} \frac{(d-2)x\slashed{p} - dm}{[\ell^2 - \Delta]^2}, \quad \Delta = m^2(1-x) - x(1-x)p^2
 \end{align}
 
 e l'integrale ad un loop da calcolare diventa proprio \(I_2\). Così facendo si trova 
 
 \begin{align}
-  \Sigma_g(p^2) = \frac{g^2}{(4\pi)^2} C_F \delta_{ij} \int_0^1 dx [(d-2)x\slashed{p} + dm] \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right)
+  \Sigma(p^2) &= \frac{g^2}{(4\pi)^2} C_F \delta_{ij} \int_0^1 dx [dm - (d-2)x\slashed{p}] \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) \notag \\ 
+  &= \frac{g^2}{(4\pi)^2}C_F \delta_{ij} \int_0^1 dx  4m\left[ \frac{1}{\eps} - \frac{1}{2} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right] - 2x\slashed{p}\left[ \frac{1}{\eps} - 1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right]
 \end{align}
 
-è immediato verificare che i due procedimenti danno lo stesso \(\Sigma_{g, S}(p^2)\). Invece per \(\Sigma_V(p^2)\)? 
+è immediato verificare che i due procedimenti danno lo stesso \(\Sigma_{S}(p^2)\). Invece per \(\Sigma_V(p^2)\)? 
 
 \begin{align}
   \label{eq:SigmaV}
-  &\Sigma_{V, g}^{F} = \frac{g^2}{(4\pi)^2} C_F(d-2) \delta_{ij} \int_0^1 dx x\left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) \notag \\ 
-  &\Sigma_{V, g}^{PV} = -\frac{g^2}{2}\frac{d-2}{(4\pi)^2}\frac{C_F \delta_{ij}}{p^2} \int_0^1 dx \left[(p^2 +m^2)\left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) - m^2 \left( \frac{1}{\eps} + 1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{m^2} \right)\right) \right]
+  &\Sigma_{V}^{F} = -\frac{2g^2}{(4\pi)^2} C_F \delta_{ij} \int_0^1 dx x\left( \frac{1}{\eps} -1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) \notag \\ 
+  &\Sigma_{V}^{PV} = -\frac{g^2}{(4\pi)^2}\frac{C_F \delta_{ij}}{p^2} \int_0^1 dx \left[(p^2 +m^2)\left( \frac{1}{\eps} -1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) - m^2 \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{m^2} \right)\right) \right]
 \end{align}
 
 Siccome \(\partial_x \Delta = -m^2 - p^2 + 2xp^2 \implies 2xp^2 = \partial_x \Delta + m^2 + p^2\), possiamo riscrivere 
 
 \begin{align}
-  \Sigma^F_{V, g} = -\frac{g^2}{2(4\pi)^2}\frac{d-2}{p^2}C_F \delta_{ij} \int_0^1 dx (\partial_x \Delta + m^2 + p^2)\left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right)
+  \Sigma^F_{V} = -\frac{g^2}{(4\pi)^2}\frac{C_F \delta_{ij}}{p^2} \int_0^1 dx (\partial_x \Delta + m^2 + p^2)\left( \frac{1}{\eps} - 1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right)
 \end{align}
 
 Dunque l'uguaglianza è verificata se è vero che 
 
 \begin{align}
-  \int_0^1 dx \partial_x \Delta \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) = -m^2 \left( \frac{1}{\eps} +1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{m^2} \right) \right)
+  \int_0^1 dx \partial_x \Delta \left( \frac{1}{\eps} -1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right) = -m^2 \left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{m^2} \right) \right)
 \end{align}
 
 In effetti, cambiando variabile di integrazione \(x \to \Delta, dx\partial_x \Delta = d\Delta\), si ottiene proprio il risultato corretto. 
@@ -132,7 +154,7 @@ Per completezza, scriviamo anche
 
 \begin{align}
   \label{eq:SigmaS}
-  \Sigma_S (p^2) = \frac{g^2}{(4\pi)^2} d C_F \delta_{ij} \int_0^1 dx \left(\frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right)  \right)
+  \Sigma_S (p^2) = \frac{4g^2}{(4\pi)^2} C_F \delta_{ij} \int_0^1 dx \left(\frac{1}{\eps} - \frac{1}{2} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right)  \right)
 \end{align}
 
 \section{(b) - controtermini in schema \(\bar{\text{MS}}\) o in schema on-shell}
@@ -140,24 +162,252 @@ Per completezza, scriviamo anche
 Se calcoliamo il propagatore risommando tutti i contributi ad un loop, si ottiene 
 
 \begin{align}
-  D(p) = \frac{i}{\slashed{p} - m + \Sigma(p) + i0}
+  D(p) = \frac{i\delta_{ij}}{\slashed{p} - m - \Sigma'(p) + i0}
 \end{align}
 
-Lo schema on-shell chiede che il polo del propagatore sia in \(p^2 = M^2\). Se riscriviamo \(m \to Z_m m_0\), allora possiamo determinare con questa condizione di rinormalizzazione \(Z_m(M, m_0)\). L'equazione completa è data da 
+Con \(\Sigma' = \delta_{ij}\Sigma\). Da ora in poi la chiameremo semplicemente \(\Sigma\) per semplificare la notazione. Lo schema on-shell chiede che il polo del propagatore sia in \(p^2 = M^2\). Sia ora \(m_0\) la massa bare, che riscriviamo \(m_0 = Z_m m\): possiamo determinare con questa condizione di rinormalizzazione \(Z_m\). L'equazione completa è data da 
 
 \begin{align}
-  M - Z_m m_0 + M\Sigma_V(M^2) + m_0\Sigma_S(M^2) = 0 \implies Z_m = \frac{M + M\Sigma_V(M^2) + m_0\Sigma_S(M^2)}{m_0}
+  M - Z_m M - M\Sigma_V(M^2) - M\Sigma_S(M^2) = 0 \implies Z_m = 1 - \Sigma_S(M^2) - \Sigma_V (M^2)
 \end{align}
 
-Cioè, svolgendo i conti, usando i risultati nelle equazioni \ref{eq:SigmaS}, \ref{eq:SigmaV}, 
+Usando i risultati nelle equazioni \ref{eq:SigmaS}, \ref{eq:SigmaV}, si ottiene:  
 
 \begin{align}
-  Z_m &= \Sigma_S(M^2) + \frac{M}{m_0}(1+ \Sigma_V M^2) \notag \\ 
-  &= \frac{g^2}{(4\pi)^2} d C_F \delta_{ij} \int_0^1 dx \left(\frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right)  \right) + \notag \\ 
-  &\frac{M}{m_0}\left( 1 +  \frac{g^2}{(4\pi)^2} C_F(d-2) \delta_{ij} \int_0^1 dx x\left( \frac{1}{\eps} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta} \right) \right)\right)
+  Z_{m, \text{OS}} &= 1 - \frac{4g^2}{(4\pi)^2} C_F \int_0^1 dx \left(\frac{1}{\eps} - \frac{1}{2} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta(M^2)} \right)  \right) \notag \\ 
+  &+\frac{2g^2}{(4\pi)^2} C_F \int_0^1 dx x\left( \frac{1}{\eps} -1 - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{\Delta(M^2)} \right) \right)
 \end{align}
 
-Invece nello schema \(\bar{\text{MS}}\)? In quel caso i controtermini sono presi in modo che dalla self energia siano rimossi il polo \(\eps^{-1}\) + i termini "spuri" cioè i termini \(\gamma_E, \log(4\pi)\), etc. 
+Dove abbiamo usato la notazione \(\Delta(M^2) = \Delta |_{q^2 = M^2}\). Nota che in questo caso si ha \(\Delta(M^2) = M^2(1-x)^2\), così che la integrazione in \(dx\) può essere effettuata agevolmente. Si trova così 
+
+\begin{align}
+  \label{eq:ZmOS}
+  Z_{m, \text{OS}} &= 1 - \frac{4g^2}{(4\pi)^2} C_F \left(\frac{1}{\eps} + \frac{3}{2} - \gamma_E + \log\left( \frac{4\pi\mu_0^2}{M^2} \right)  \right) \notag \\ 
+  &+\frac{2g^2}{(4\pi)^2} C_F \left( \frac{1}{2\eps}  + 1 - \frac{\gamma_E}{2} + \frac{1}{2}\log\left( \frac{4\pi\mu_0^2}{M^2} \right) \right) \notag \\ 
+  &= 1 - \frac{2g^2}{(4\pi)^2}C_F \left(\frac{3}{2\eps} + 2 - \frac{3\gamma_E}{2} + \frac{3}{2}\log\left( \frac{4\pi\mu_0^2}{M^2} \right) \right) \notag \\ 
+  &= 1 - \frac{\alpha_s C_F}{4\pi} \left(\frac{3}{\eps} + 4 - 3\gamma_E + 3\log\left( \frac{4\pi\mu_0^2}{M^2} \right) \right)
+\end{align}
+
+Invece nello schema \(\bar{\text{MS}}\)? In quel caso i controtermini sono presi in modo che dalla self energia siano rimossi il polo \(\eps^{-1}\) + i termini "spuri" cioè i termini \(\gamma_E, \log(4\pi)\).
+
+%Quindi \(Z_m\) dipende solo da \(\Sigma_S\), nel modo seguente: 
+
+%\begin{align}
+%  &\Sigma_S(p^2 = \mu_0^2) + (Z_m -1) = \frac{g^2}{(4\pi)^2} d C_F \delta_{ij} \int_0^1 dx \log\left( \frac{\mu_0^2}{\Delta(\mu_0^2)} \right) \notag \\ 
+%  &(Z_m - 1) = -\Sigma_S(p^2 = \mu_0^2) + \frac{g^2}{(4\pi)^2} d C_F \delta_{ij} \int_0^1 dx \log\left( \frac{\mu_0^2}{\Delta(\mu_0^2)} \right) = -\frac{g^2}{(4\pi)^2} d C_F \delta_{ij} \int_0^1 dx \left(\frac{1}{\eps} - \gamma_E + \log(4\pi) \right)
+%\end{align}
+
+%Possiamo allora calcolare la massa \(\bar{m}(\mu_0^2)\) nello schema \(\bar{\text{MS}}\): 
+
+Questo vuol dire che la self energia rinormalizzata (cioè dopo aver rinominato \(m_0 = Z_m m\)) è data da 
+
+\begin{align}
+  \label{eq:SigmaVSren}
+  &\Sigma_{V, \bar{ren}} = -\frac{2g^2}{(4\pi)^2} C_F  \int_0^1 dx x\left(\log\left( \frac{\mu_0^2}{\Delta} \right) -1 \right)  \notag \\
+  &\Sigma_{S, \bar{ren}} (p^2) = \frac{4g^2}{(4\pi)^2} C_F  \int_0^1 dx \left(\log\left( \frac{\mu_0^2}{\Delta}\right) - \frac{1}{2}\right)
+\end{align}
+
+nota che nello schema \(\bar{\text{MS}}\), per rimuovere le divergenze è necessario introdurre anche una costante di rimormalizzazione della funzione d'onda, \(Z_q\) (mentre nello schema OS si può evitare inizialmente se si lascia libero il residuo del polo). La lagrangiana dei controtermini da quindi luogo alla seguente correzione alla funzione di due punti all'ordine di un loop: 
+
+\begin{align}
+  i(\slashed{p}\delta_z - (m\delta_z + \delta_m))
+\end{align}
+
+scrivendo \(Z_m m = m + (Z_m -1)m = m + \delta_m\), e \(\delta_z = Z_q -1\). Esplicitamente, le condizioni di rinormalizzazione sono date da 
+
+%\begin{align}
+%  m\Sigma_S - \delta_m = m\Sigma_{S, \bar{ren}} \implies \delta_m = m\Sigma_{S} - m\Sigma_{S, \bar{ren}} = \frac{4g^2m}{(4\pi)^2}C_F \left( \frac{1}{\eps} - \gamma_E + \log(4\pi) \right) 
+%\end{align}
+
+\begin{align}
+  &\Sigma_V(p^2) - \delta_z = \Sigma_{V, \bar{ren}} \notag \\ 
+  &m\Sigma_S(p^2) + m\delta_z + \delta_m = m\Sigma_{S, \bar{ren}}
+\end{align}
+
+da cui isoliamo il controtermine della massa: 
+
+\begin{align}
+  \delta_m = m[ (\Sigma_{V, \bar{ren}} - \Sigma_{V}) +(\Sigma_{S, \bar{ren}} - \Sigma_{S})]
+\end{align}
+
+Siccome \(\delta_m = (Z_m -1)m\), usando \ref{eq:SigmaS}, \ref{eq:SigmaV} e le loro espressioni finite \ref{eq:SigmaVSren}, otteniamo
+
+\begin{align}
+  \label{eq:ZmMSbar}
+  Z_{m, \bar{\text{MS}}} &= 1 - \frac{4g^2}{(4\pi)^2}C_F \left( \frac{1}{\eps} - \gamma_E + \log(4\pi) \right) + \frac{g^2}{(4\pi)^2}C_F \left( \frac{1}{\eps} - \gamma_E + \log(4\pi) \right) \notag \\ 
+  &= 1 - \frac{3g^2}{(4\pi)^2}C_F \left( \frac{1}{\eps} - \gamma_E + \log(4\pi) \right) \notag \\ 
+  &= 1 - \frac{\alpha_s C_F}{4\pi} \left( \frac{3}{\eps} - 3\gamma_E + 3\log(4\pi) \right)
+\end{align}
+
+Osserva che la parte infinita del coefficiente di \(\alpha_s\) è la stessa nelle equazioni \ref{eq:ZmMSbar}, \ref{eq:ZmOS}, come deve essere (diversi schemi di rinormalizzazione possono avere controtermini diversi \emph{solo} nella parte finita). 
+
+\section{(c) - relazione fra \(\bar{m}(\mu_0^2)\) e \(M\)}
+
+%Il vantaggio dello schema \(\bar{\text{MS}}\) è la semplicità della self-energia rinormalizzata, e il veloce calcolo dei controtermini. Lo svantaggio è che quantità fisiche come la massa sono meno evidenti da calcolare. 
+
+%La massa polo \(M\) è il polo del propagatore: 
+
+%\begin{align}
+%  S^{-1}_{\bar{\text{MS}}}(p) = \slashed{p} - m - \slashed{p}\Sigma_{V, \bar{ren}} - m\Sigma_{S, \bar{ren}} = \slashed{p}(1 - \Sigma_{V, \bar{ren}}) -m(1 + \Sigma_{S, \bar{ren}})
+%\end{align}
+
+%Dunque il propagatore si annulla per 
+
+%\begin{align}
+%  \slashed{p} = m \frac{1 + \Sigma_{S, \bar{ren}}}{1 - \Sigma_{V, \bar{ren}}} \simeq m(1 + \Sigma_{S, \bar{ren}} + \Sigma_{V, \bar{ren}}) = M
+%\end{align}
+
+%Dunque otteniamo 
+
+%\begin{align}
+%  M &= \bar{m}(\mu_0^2) \left[1 + \Sigma_{S, \bar{ren}} + \Sigma_{V, \bar{ren}}\right] \notag \\ 
+%  &= \bar{m}(\mu_0^2)\left[ 1 + \frac{\alpha_s C_F}{\pi}\left( \frac{3}{4}\log\left( \frac{\mu_0^2}{M^2} \right) - \frac{1}{4}\right) \right]
+%\end{align}
+
+
+I due parametri \(M, \bar{m}\) sono legati dalla stessa massa bare: 
+
+\begin{align}
+  m_0 = \bar{m}(\mu_0^2)Z_{m, \bar{MS}} = M Z_{m, \text{OS}} \implies M = \bar{m}(\mu_0^2) \frac{Z_{m, \bar{MS}}}{Z_{m, \text{OS}}}
+\end{align}
+
+Avendole calcolate precedentemente (eq. \ref{eq:ZmOS}, \ref{eq:ZmMSbar}), il rapporto fra i due riscalamenti si calcola velocemente: 
+
+\begin{align}
+  \label{eq:Mbarmrelation}
+  M = \bar{m}(\mu_0^2)\left[1 + \frac{\alpha_s C_F}{\pi}\left( 1 + \frac{3}{4}\log\left( \frac{\mu_0^2}{M^2} \right) \right) \right]
+\end{align}
+
+\section{(d) - dipendenza di \(\bar{m}\) dalla scala \(\mu_0^2\)}
+
+Nota che \(M\), la massa polo, dipende da \(\mu_0^2\) sia esplicitamente, sia attraverso \(\bar{m}\) che dipende da \(\mu_0^2\). D'altra parte, \(M\) non sa niente della scala di rinormalizzazione: posso quindi scrivere
+
+\begin{align}
+  \label{eq:MRGE}
+  \frac{\partial M}{\partial \log(\mu_0^2)} + \frac{\partial \bar{m}}{\partial \log(\mu_0^2)} \frac{\partial M}{\partial \bar{m}} = 0 
+\end{align}
+
+In principio \(M\) dipende da \(\mu_0^2\) anche attraverso l'accoppiamento \(\alpha_s\), ma questo non ci interessa perché l'espansione perturbativa della funzione \(\beta\) comincia all'ordine \(\alpha_s^2\). L'idea è dall'eq. \ref{eq:Mbarmrelation}, io posso calcolare le derivate \(\frac{\partial M}{\partial \log(\mu_0^2)}, \, \frac{\partial M}{\partial \bar{m}}\) e possa convertire l'eq. \ref{eq:MRGE} in una equazione differenziale per \(\bar{m}(\mu_0^2)\). Un rapido calcolo esplicito da 
+
+\begin{align}
+  &\frac{\partial M}{\partial \log(\mu_0^2)} = \bar{m}(\mu_0^2)\left( \frac{3\alpha_s C_F}{4\pi} \right) \notag \\ 
+  &\frac{\partial M}{\partial \bar{m}} = 1 + \frac{\alpha_s C_F}{\pi}\left( 1 + \frac{3}{4}\log\left( \frac{\mu_0^2}{M^2} \right) \right) = 1 + o(\alpha_s)
+\end{align}
+
+Ed ottengo così 
+
+\begin{align}
+  \frac{d \bar{m}}{d \log(\mu_0^2)} = - \bar{m}(\mu_0^2)\frac{3C_F\alpha_s (\mu^2)}{4\pi}
+\end{align}
+
+Al LL, la costante \(\alpha_s\) \emph{dipende} da \(\mu_0^2\), secondo la relazione 
+
+\begin{align}
+  \label{eq:alpharunning}
+  \alpha_s(\mu_0^2) = \frac{\alpha_s(M^2)}{1 + \beta_0 \alpha_s(M^2)\log(\mu_0^2 / M^2)} 
+\end{align}
+
+%\(\beta_0\) in questo caso è dato da \(\frac{11C_A}{12\pi} - \frac{1}{6\pi}\), siccome abbiamo solo un quark (\(n_f = 1\)). 
+
+L'equazione per il running di \(\bar{m}\) è quindi data da 
+
+\begin{align}
+  \frac{d\log(\bar{m})}{d\log(\mu_0^2)} = -\frac{3C_F}{4\pi}\frac{\alpha_s(M^2)}{1 + \alpha_S(M^2)\beta_0 \log\left( \mu_0^2 / M^2 \right)} 
+\end{align}
+
+Integriamo l'equazione tra \(M^2, \mu^2\), ed otteniamo 
+
+\begin{align}
+  \log\left( \frac{\bar{m}(\mu^2)}{\bar{m}(M^2)} \right) = -\frac{3C_F}{4\pi \beta_0}\log\left(1 + \alpha_s(M^2)\beta_0 \log(\mu^2/M^2) \right)
+\end{align}
+
+Nell'argomento del logaritmo notiamo che abbiamo \(\alpha_s(M^2)/\alpha_s(\mu^2)\), vedi \ref{eq:alpharunning}. L'equazione quindi prende una forma compatta, 
+
+\begin{align}
+  \bar{m}(\mu^2) = \bar{m}(M^2) \left[\frac{\alpha_s(\mu^2)}{\alpha_s(M^2)} \right]^{\frac{1}{\pi \beta_0}}
+\end{align}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\chapter{\(H \to b\bar{b}\) ad NLO in QCD}
+
+Ricorda che i quark pesanti, e in questo caso il bottom, si accoppiano all'Higgs con una interazione di Yukawa: 
+
+\begin{align}
+  \mcL_y = -\frac{y_b}{\sqrt{2}}H \bar{b}b
+\end{align}
+
+a parte l'interazione con l'Higgs, si consideri sempre il quark bottom come massless. 
+
+\section{(a) - larghezza di decadimento ad LO}
+
+Ad LO, l'unico diagramma di Feynman è dato dal vertice d'interazione, vedi figura \ref{fig:LOHbbarb}. Sia \(p\) il momento entrante dell'Higgs, e \(k_1, k_2\) i momenti di \(b, \bar{b}\) rispettivamente. La conservazione del momento è data da 
+
+
+\begin{figure}
+    \caption{Diagramma LO per \(H \to b\bar{b}\)}
+    \label{fig:LOHbbarb}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{feynman}
+        \vertex (a); 
+        \vertex [right = of a] (b); 
+        \vertex [above right = of b] (c) {\(b\)}; 
+        \vertex [below right = of b] (d) {\(\bar{b}\)}; 
+        \diagram{
+          (a) -- [scalar , edge label = \(H\) ](b); 
+          (d) -- [fermion] (b) -- [fermion] (c); 
+        }; 
+    \end{feynman}
+  \end{tikzpicture}
+  \end{center}
+\end{figure}
+
+
+
+\begin{align}
+  p = k_1 + k_2 \implies m^2_H = 2k_1 \cdot k_2
+\end{align}
+
+L'ampiezza si calcola rapidamente: 
+
+\begin{align}
+  i\mcM_0(H \to b\bar{b}) = \bar{u}(k_1)\left( \frac{-i y_b}{\sqrt{2}} \right) \delta_{ij} v(k_2)
+\end{align}
+
+Sommando sullo spin e il colore dei quark uscenti, si ottiene il modulo quadro non polarizzato: 
+
+\begin{align}
+  |\bar{\mcM}_0(H \to b\bar{b})|^2 = \frac{N_c y^2_b}{2}\text{Tr}(\slashed{k}_2 \slashed{k}_1) = N_c y^2_b m^2_H
+\end{align}
+
+The massless final state phase space for two particle is very simple 
+
+\begin{align}
+  dPS_{(2)} = \frac{d\Omega}{32\pi^2} \implies PS_{(2)} = \frac{1}{8\pi}
+\end{align}
+
+La larghezza di decadimento è quindi 
+
+\begin{align}
+  \Gamma_0(H \to b \bar{b}) = \frac{1}{2m_H}|\bar{\mcM}_0(H \to b\bar{b})|^2 PS_{(2)} = \frac{N_c y^2_b m_H}{16\pi}
+\end{align}
+
 
 
 \end{document}
