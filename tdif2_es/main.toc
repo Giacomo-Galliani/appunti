@@ -1,10 +1,13 @@
 \babel@toc {italian}{}\relax 
 \babel@toc {italian}{}\relax 
-\contentsline {chapter}{\numberline {1}Primo esercizio}{2}{chapter.1}%
+\contentsline {chapter}{\numberline {1}Massa del quark}{2}{chapter.1}%
 \contentsline {section}{\numberline {1.1}(a) - calcolo della self energia}{2}{section.1.1}%
 \contentsline {section}{\numberline {1.2}(b) - controtermini in schema \(\bar {\text {MS}}\) o in schema on-shell}{5}{section.1.2}%
 \contentsline {section}{\numberline {1.3}(c) - relazione fra \(\bar {m}(\mu _0^2)\) e \(M\)}{6}{section.1.3}%
 \contentsline {section}{\numberline {1.4}(d) - dipendenza di \(\bar {m}\) dalla scala \(\mu _0^2\)}{7}{section.1.4}%
 \contentsline {chapter}{\numberline {2}\(H \to b\bar {b}\) ad NLO in QCD}{8}{chapter.2}%
 \contentsline {section}{\numberline {2.1}(a) - larghezza di decadimento ad LO}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}(b) - contributo dell'emissione reale}{10}{section.2.2}%
+\contentsline {section}{\numberline {2.3}(c) - Contributi virtuali}{15}{section.2.3}%
+\contentsline {section}{\numberline {2.4}(d) - somma reale e virtuale, rinormalizzazione accoppiamento Yukawa}{18}{section.2.4}%
 \contentsfinish 

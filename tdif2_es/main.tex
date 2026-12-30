@@ -25,7 +25,7 @@
 \tableofcontents
 \pagebreak
 
-\chapter{Primo esercizio}
+\chapter{Massa del quark}
 
 Si consideri un quark di massa \(m\), accopiato ai gluoni (i.e. un campo di gauge con gruppo \(G = SU(3)\)). 
 
@@ -396,18 +396,495 @@ Sommando sullo spin e il colore dei quark uscenti, si ottiene il modulo quadro n
   |\bar{\mcM}_0(H \to b\bar{b})|^2 = \frac{N_c y^2_b}{2}\text{Tr}(\slashed{k}_2 \slashed{k}_1) = N_c y^2_b m^2_H
 \end{align}
 
-The massless final state phase space for two particle is very simple 
+L'espressione è valida anche in \(d = 4-2\eps\) dimensioni, a patto di sostituire \(y_b \to y_b \mu^{\eps}\). 
+
+Lo spazio delle fasi finali a due corpi massless è abbastanza semplice: siccome poi quando dovrò calcolare le correzioni NLO dovrò prendere l'interferenza con il Born, è chiaro che devo avere l'espressione per il Born in \(d\)-dimensioni. Derivo quindi lo spazio delle fasi finali a due corpi massless in \(d\)-dimensioni: 
 
 \begin{align}
-  dPS_{(2)} = \frac{d\Omega}{32\pi^2} \implies PS_{(2)} = \frac{1}{8\pi}
+  dPS_{(2)} &= \frac{d^{d-1}k_1}{(2\pi)^{d-1}2E_1}\frac{d^{d-1}k_2}{(2\pi)^{d-1}2E_2}(2\pi)^d \delta^d(p-k_1 - k_2) \notag \\ 
+  &= \frac{d^{d-1}k_1}{(2\pi)^{d-2}4E_1^2}\delta(m_H -2E_1) \notag \\ 
+  &= \frac{d^{d-2}\Omega_1 E_1^{d-4} dE_1}{8(2\pi)^{d-2}}\delta(E_1 - m_H/2) \notag \\ 
+  &= \frac{d^{d-2}\Omega (m_H/2)^{d-4}}{8 (2\pi)^{d-2}}
 \end{align}
 
-La larghezza di decadimento è quindi 
+Siccome il processo è isotropo integriamo sull'angolo solido: 
 
 \begin{align}
-  \Gamma_0(H \to b \bar{b}) = \frac{1}{2m_H}|\bar{\mcM}_0(H \to b\bar{b})|^2 PS_{(2)} = \frac{N_c y^2_b m_H}{16\pi}
+  \int d^{d-2}\Omega_1 = \frac{2\pi^{\frac{d-1}{2}}}{\Gamma(\frac{d-1}{2})}
 \end{align}
 
+Per \(d = 4-2\eps\), la \(\Gamma\) a denominatore ha come argomento \(\frac{3}{2}-\eps\), che non è molto elegante visto che nel limite \(\eps \to 0\) questo contiene delle potenze di \(\pi\). Si può allora usare la seguente proprietà della funzione \(\Gamma\): 
+
+\begin{align}
+  \Gamma(z+1/2)\Gamma(z) = 2^{1-2z}\sqrt{\pi}\Gamma(2z)
+\end{align}
+
+da cui posso scrivere 
+
+\begin{align}
+  \Gamma(3/2-\eps) = 2^{2\eps-1}\sqrt{\pi}\frac{\Gamma(2-2\eps)}{\Gamma(1-\eps)}
+\end{align}
+
+e lo spazio delle fasi è quindi dato da 
+
+\begin{align}
+  PS_{(2),d} = \frac{\Gamma(1-\eps)}{\Gamma(2-2\eps)}\frac{m_H^{-2\eps}2^{2\eps}\pi^{1-\eps}}{8 2^{2-2\eps} \pi^{2-2\eps} 2^{2\eps}} = \frac{1}{8\pi}\frac{\Gamma(1-\eps)}{\Gamma(2-2\eps)} \left(\frac{4\pi}{m_H^2}\right)^\eps
+\end{align}
+
+La larghezza di decadimento è quindi, in \(d = 4-2\eps\)
+
+\begin{align}
+  \label{eq:ddimensionborndecay}
+  \Gamma_{0, (d)}(H \to b \bar{b}) = \frac{1}{2m_H}|\bar{\mcM}_0(H \to b\bar{b})|^2 PS_{(2), d} = \frac{\Gamma(1-\eps)}{\Gamma(2-2\eps)} \left(\frac{4\pi\mu^2}{m_H^2}\right)^\eps\frac{N_c y^2_b m_H}{16\pi}
+\end{align}
+
+Prendendo il limite \(\eps \to 0\), troviamo poi 
+
+\begin{align}
+  \Gamma_0(H \to b\bar{b}) = \frac{N_c y^2_b m_H}{16\pi}
+\end{align}
+
+\section{(b) - contributo dell'emissione reale}
+
+Cominciamo quindi a considerare la correzione reale al processo \(H(p) \to b(k_1) + \bar{b}(k_2) + g(k_3)\). I due diagrammi possibili sono dati dall'emissione del gluone da parte del quark e dell'antiquark, vedi fig. \ref{}. Scriviamo \(i\mcM(H \to b\bar{b}g) = i\mcM_1(H \to b\bar{b}g) + i\mcM_2(H \to b\bar{b}g)\). Le ampiezze si calcolano rapidamente: 
+
+\begin{align}
+  i\mcM_1(H \to b\bar{b}g) &= \bar{u}(k_1)\left( \frac{-iy_b}{\sqrt{2}} \right)\delta_{ij}\left( \frac{-i(\slashed{k}_2 + \slashed{k}_3)\delta_{j\ell}}{(k_2 + k_3)^2} \right)(-ig \gamma^\mu T^A_{\ell k})v(k_2) \eps^*_\mu(k_3, \lambda) \notag \\ 
+  &= \frac{ig_sy_b}{\sqrt{2}}T^A_{ik}\eps^*_\mu (k_3, \lambda) \left[\bar{u}(k_1)\left( \frac{\slashed{k_2} + \slashed{k}_3}{(k_2 + k_3)^2} \right) \gamma^\mu v(k_2) \right]
+\end{align}
+
+Equivalentemente, si trova per la seconda 
+
+\begin{align}
+  i\mcM_2(H \to b\bar{b}g) = -\frac{ig y_b}{\sqrt{2}}T^A_{ik}\eps^*_\mu (k_3, \lambda) \left[\bar{u}(k_1)\gamma^\mu \left(\frac{\slashed{k}_1 + \slashed{k}_3}{(k_1 + k_3)^2}  \right)v(k_2)  \right]
+\end{align}
+
+Il modo più veloce per calcolare il modulo quadro è pezzo per pezzo + interferenza. Cominciamo: 
+
+\begin{align}
+  |\bar{M}_1(H \to b\bar{b}g)|^2 &= \frac{g^2 y^2_b}{2}\frac{C_F N_C(-g_{\mu\nu})}{(k_2+k_3)^2}\text{Tr}\left(\slashed{k}_1 (\slashed{k}_2 + \slashed{k}_3) \gamma^\mu \slashed{k}_2 \gamma^\nu (\slashed{k}_2 + \slashed{k}_3)  \right) \notag \\ 
+  &= \frac{2g^2 y^2_b(d-2)}{(k_2 + k_3)^4}C_F N_c\left[2(k_1 \cdot (k_2 + k_3))(k_2 \cdot (k_2 + k_3)) - (k_1 \cdot k_2)(k_2+k_3)^2 \right]
+\end{align}
+
+Con gli ovvi rimpiazzamenti si trova il secondo modulo quadro: 
+
+\begin{align}
+  |\bar{M}_2(H \to b\bar{b}g)|^2 &= \frac{g^2 y^2_b}{2}\frac{C_F N_c (-g_{\mu\nu})}{(k_1+k_3)^2}\text{Tr}\left(\slashed{k}_1 (\slashed{k}_1 + \slashed{k}_3) \gamma^\mu \slashed{k}_2 \gamma^\nu (\slashed{k}_1 + \slashed{k}_3)  \right) \notag \\ 
+  &= \frac{2g^2 y^2_b(d-2)}{(k_1 + k_3)^4}C_F N_c\left[2(k_1 \cdot (k_1 + k_3))(k_2 \cdot (k_1 + k_3)) - (k_1 \cdot k_2)(k_1+k_3)^2 \right]
+\end{align}
+
+Infine, devo calcolare l'interferenza: l'unica accortezza è ricordare che in \(d\) dimensioni, vale \(\gamma^\mu \slashed{p} \slashed{k} \gamma_\mu = 4 p\cdot k + (d-4)\slashed{p} \slashed{k}\). Otteniamo così 
+
+\begin{align}
+  \mcM_1 \mcM_2^\star &= -\frac{g^2 y^2_b}{2}\frac{C_FN_c(-g_{\mu\nu})}{(k_1 + k_3)^2(k_2 + k_3)^2}\text{Tr}\left[\slashed{k}_1 (\slashed{k}_2 + \slashed{k}_3)\gamma^\mu \slashed{k}_2 (\slashed{k}_1 + \slashed{k}_3)\gamma^\nu  \right] = \notag \\ 
+  &= +\frac{2g^2 y^2_b C_F N_c(k_2 \cdot (k_1 + k_3))}{(k_1 + k_3)^2(k_2 + k_3)^2}\text{Tr}[\slashed{k}_1(\slashed{k}_2 + \slashed{k}_3)] \notag \\ 
+  & +\frac{g^2 y^2_b}{2}\frac{C_F N_c(d-4)}{(k_1 + k_3)^2(k_2 + k_3)^2}\text{Tr}[\slashed{k}_1(\slashed{k}_2 + \slashed{k}_3)\slashed{k}_2(\slashed{k}_1 + \slashed{k}_3)] \notag \\ 
+  &= +\frac{8g^2 y^2_b C_F N_c(k_2\cdot (k_1 + k_3))(k_1 \cdot (k_2 + k_3))}{(k_1 + k_3)^2(k_2 + k_3)^2} \notag \\ 
+  & +2g^2y^2_b C_F N_c(d-4) \frac{(k_2\cdot (k_1 + k_3))(k_1 \cdot (k_2 + k_3)) + (k_1\cdot k_3)(k_2 \cdot k_3) - (k_1 \cdot k_2)(k_1 + k_3)\cdot (k_2 + k_3)}{(k_1 + k_3)^2(k_2 + k_3)^2}
+\end{align}
+
+Prima di procedere è necessario semplificare il più possibile le espressioni. Inanzitutto, siccome siamo nella approssimazione di quark bottom massless, vale \(k_i^2 = 0, \, i = 1, 2, 3\). Inoltre, dalla conservazione dell'energia, segue che 
+
+\begin{align}
+  p^2 = (k_1 + k_2 + k_3)^2 = 2(k_1 \cdot k_2 + k_1 \cdot k_3 + k_2 \cdot k_3) = m^2_H 
+\end{align}
+
+Usando queste regole, si trova infine: 
+
+\begin{align}
+  &|\bar{M}_1(H \to b\bar{b}g)|^2 = \frac{2g^2 y^2_b C_F(d-2)}{4 (k_2 \cdot k_3)^2}[2 (k_1 \cdot k_3)(k_2\cdot k_3)] = g^2 y^2_b C_F (d-2)\left(\frac{k_1 \cdot k_3}{k_2 \cdot k_3}\right) \notag \\ 
+  &|\bar{M}_2(H \to b\bar{b}g)|^2 = g^2 y^2_b C_F (d-2)\left( \frac{k_2 \cdot k_3}{k_1 \cdot k_3} \right)
+\end{align}
+
+Per la interferenza, si trova invece 
+
+\begin{align}
+  \mcM_1 \mcM_2^\star = 8g^2 y^2_b C_F \frac{(k_2\cdot (k_1 + k_3))(k_1 \cdot (k_2 + k_3))}{(k_1 + k_3)^2(k_2 + k_3)^2} +g^2 y^2_b C_F (d-4)
+\end{align}
+
+L'intero modulo quadro è quindi semplicemente 
+
+\begin{align}
+  \label{eq:Modulussquarerealemission}
+  |\bar{M}(H \to b\bar{b}g)|^2 = g^2 y^2_b C_F \left[(d-2)\left( \frac{k_1\cdot k_3}{k_2 \cdot k_3}  + \frac{k_2\cdot k_3}{k_1 \cdot k_3} \right) + 4\frac{(k_2\cdot (k_1 + k_3))(k_1 \cdot (k_2 + k_3))}{(k_1 \cdot k_3)(k_2 \cdot k_3)} + 2(d-4)\right]
+\end{align}
+
+La correzione reale alla larghezza di decadimento è data da 
+
+\begin{align}
+  d\Gamma_R = \frac{1}{2m_H}|\bar{M}(H \to b\bar{b}g)|^2 dPS_{(3)}
+\end{align}
+
+Nota in particolare che dobbiamo integrare l'elemento di matrice quadrato \ref{eq:Modulussquarerealemission} su \(d PS_{(3)}\), cioè lo spazio delle fasi finale a tre corpi, fortunatamente \emph{massless}. 
+
+%Cominciamo quindi a ragionare su questo. In \(d\) dimensioni, si ha 
+
+%\begin{align}
+%  dPS_{(3)} = \frac{d^{d-1} k_1}{(2\pi)^{d-1}(2E_1)}\frac{d^{d-1} k_2}{(2\pi)^{d-1}(2E_2)}\frac{d^{d-1} k_3}{(2\pi)^{d-1}(2E_3)}(2\pi)^d \delta(p - k_1 - k_2 - k_3)
+%\end{align}
+
+%Dove \(p = (m_H, 0, \ldots)\). Possiamo quindi usare la delta per integrare su \(d^{d-1}k_3\) stando attenti al fatto che rimane una delta unidimensionale \(\delta(m_H - E_1 - E_2 - E_3)\), e che d'ora in poi devo prendere \(\vec{k}_3 = -\vec{k}_1 - \vec{k}_2 \implies E_3 = \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}\)
+
+%Ottengo quindi 
+
+%\begin{align}
+ % dPS_{(3)} = \frac{d^{d-1}k_1 d^{d-1}k_2}{8(2\pi)^{2d-3}E_1 E_2 \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}}\delta(m_H - E_1 - E_2 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta})
+%\end{align}
+
+%Passo all'integrazione in coordinate sferiche: 
+
+%\begin{align}
+%  dPS_{(3)} = \frac{E_1^{d-3} dE_1 E_2^{d-3} dE_2 d^{d-2}\Omega_1 d^{d-2}\Omega_2}{8(2\pi)^{2d-3} \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}}\delta(m_H - E_1 - E_2 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta})
+%\end{align}
+
+%Conviene poi passare ad dei parametri adimensionali, quindi \(x_i = E_i/m_H\). Sostituiamo usando \(dE_i = m_H dx_i\): 
+
+%\begin{align}
+%  \label{eq:3bodyphasespacex}
+%  dPS_{(3)} = \frac{m_H^{2d-6} x_1^{d-3}x_2^{d-3} dx_1 dx_2 d^{d-2}\Omega_1 d^{d-2}\Omega_2}{8(2\pi)^{2d-3}\sqrt{x_1^2 + x_2^2 + 2x_1 x_2\cos\theta}}\delta(1 - x_1 - x_2 - \sqrt{x_1^2 + x_2^2 + 2x_1 x_2\cos\theta})
+%\end{align}
+
+%Le \(x_i\) sono tutte positive, e devono sommare ad uno. Arrivato a questo punto, posso provare a riscrivere l'eq. \ref{eq:Modulussquarerealemission} in termini di queste variabili.  
+
+Nota però che l'elemento di matrice \ref{eq:Modulussquarerealemission} è scritto in funzione dei prodotti dei quadrimomenti, cioè di \(s_{ij} := 2 k_i \cdot k_j\). Torna utile allora definire direttamente delle variabili adimensionali a partire da questi, che scriviamo essere 
+
+\begin{align}
+  y_1 = \frac{s_{23}}{m^2_H}, \quad y_2 = \frac{s_{13}}{m^2_H}, \quad y_3 = \frac{s_{12}}{m^2_H}
+\end{align}
+
+Semplificando l'algebra, si trova che 
+
+\begin{align}
+  |\bar{M}(H \to b\bar{b}g)|^2 = g^2 y^2_b N_c C_F \left[  \frac{(d-2)(y_1 + y_2)^2 + 4y_3}{y_1 y_2} \right]
+\end{align}
+
+Siccome la forma è particolarmente semplice, vorremmo usare la stessa parametrizzazione nello spazio delle fasi. 
+
+Cominciamo derivando la relazione fra \(E_i\), ed \(y_i\). In particolare, nota che dalla conservazione dell'energia 
+
+\begin{align}
+  p - k_1 = k_2 + k_3 \implies m^2 - 2mE_1 = s_{23}
+\end{align}
+
+Isolando l'espressione per \(E_1\), otteniamo così 
+
+\begin{align}
+  E_1 = \frac{m^2_H - s_{23}}{2m_H} = \frac{s_{12} + s_{13}}{2m_H} = \frac{m_H}{2}(y_2 + y_3)
+\end{align}
+
+similmente per le altre energie si ottiene 
+
+\begin{align}
+  E_2 = \frac{m_H^2}{2}(y_3 + y_1), \quad E_3 = \frac{m_H^2}{2}(y_1 + y_2) 
+\end{align}
+
+Invertendo le espressioni per \(y_i\) troviamo le semplici relazioni
+
+\begin{align}
+  y_i = 1 -2x_i, \quad x_i = E_i/m
+\end{align}
+
+Vediamo come scrivere lo spazio delle fasi in termini di queste variabili. Lo spazio è definito come 
+
+\begin{align}
+  dPS_{(3)} = \frac{d^{d-1}k_1}{(2\pi)^{d-1}(2E_1)}\frac{d^{d-1}k_2}{(2\pi)^{d-1}(2E_2)}\frac{d^{d-1}k_3}{(2\pi)^{d-1}(2E_3)} (2\pi)^d \delta^d(p - k_1 - k_2 - k_3)
+\end{align}
+
+L'integerale in \(dk_3\) si fa sfruttando la \(\delta\). Questo impone \(\vec{k}_3 = -\vec{k}_1 - \vec{k}_2 \implies E_3 = \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}\). Questa richiesta non la sostituisco direttamente ma la scrivo con una extra delta, cioè ottengo: 
+
+\begin{align}
+  dPS_{(3)} = &\frac{d^{d-1}k_1}{(2\pi)^{d-1}(2E_1)}\frac{d^{d-1}k_2}{(2\pi)^{d-1}(2E_2)} (2\pi)^d \frac{dE_3}{(2\pi)^{d-1}(2E_3)} \times \notag \\ 
+  &\delta(m_H - E_1 - E_2 - E_3) \delta(E_3 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta})
+\end{align}
+
+Semplifico i fattori e passo a integrali sferici: 
+
+\begin{align}
+  dPS_{(3)} = \frac{E_1^{d-3}E_2^{d-3}dE_1 dE_2 dE_3 d^{d-2}\Omega_1 d^{d-2}\Omega_2}{8(2\pi)^{2d-3} E_3}\delta(m_H - E_1 - E_2 - E_3) \delta(E_3 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta})
+\end{align}
+
+è evidente che vorremmo sbarazzarci dell'ultima delta: la usiamo per integrare in \(d\cos\theta\), dentro \(d\Omega_1\): nel dettaglio, si ha 
+
+\begin{align}
+  &d^{d-2}\Omega_1 \delta(E_3 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}) = \notag \\ 
+  &d^{d-3}\Omega_1 (1-\cos\theta)^{\frac{d-4}{2}}d\cos\theta \delta(E_3 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta})
+\end{align}
+
+Usando la solita proprietà della delta scriviamo 
+
+\begin{align}
+  \delta(E_3 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}) = \left( \frac{E_3}{E_1 E_2} \right) \delta\left( \cos\theta - \frac{E_3^2 - E_1^2 - E_2^2}{2E_1 E_2} \right)
+\end{align}
+
+L'integrale in \(d\cos\theta\) è quindi immediato, e si ottiene 
+
+\begin{align}
+  d^{d-2}\Omega_1 \delta(E_3 - \sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \cos\theta}) = d^{d-3}\Omega_1 \left( \frac{E_3}{E_1 E_2} \right)\left(1 - \left( \frac{E_3^2 - E_1^2 - E_2^2}{2E_1 E_2}\right)^2  \right)^{\frac{d-2}{2}} 
+\end{align}
+
+Lo spazio delle fasi completo si scrive quindi 
+
+\begin{align}
+  dPS_{(3)}  = \frac{E_1^{d-4}E_2^{d-4}dE_1 dE_2 dE_3 d^{d-3}\Omega_1 d^{d-2}\Omega_2}{8(2\pi)^{2d-3}}(\sin(\bar{\theta}))^{d-4}\delta(m_H - E_1 - E_2 - E_3)
+\end{align}
+
+Mi concentro ora sulla parte \(\propto d-4 = 2\eps\). Questo è il regolatore che sarebbe un fattore 1 nel limite \(\eps \to 0 \). 
+
+\begin{align}
+  (E_1E_2 \sin\bar{\theta})^{2\eps} = (E_1^2E_2^2(1-\cos\bar{\theta})(1+\cos\bar{\theta}))^{\eps} = \left( \frac{m^2_H}{2} \right)^{d-4}(y_1 y_2 y_3)^{\eps}
+\end{align}
+
+Tornando allo spazio delle fasi totale, posso passare alle variabili adimensionali \(x_i\): 
+
+\begin{align}
+  dPS_{(3)} = \frac{m_H^2 dx_1 dx_2 dx_3 d^{d-3}\Omega_1 d^{d-2}\Omega_2}{8(2\pi)^{2d-3}}\left( \frac{m^2_H}{2} \right)^{-2\eps}(y_1 y_2 y_3)^{\eps} \delta(1 - \sum_i x_i)
+\end{align}
+
+Posso integrare nei due angoli solidi: si ha 
+
+\begin{align}
+  \int d^{d-3}\Omega_1 d^{d-2}\Omega_2 = \frac{4\pi^{d-3/2}}{\Gamma(d/2-1)\Gamma(d/2-1/2)}
+\end{align}
+
+Per \(d=4\), si ottiene \(8\pi^2 = 2\pi \cdot 4\pi\) dunque abbiamo fatto giusto. Infine vogliamo scrivere le energie in termini di \(y_i\): 
+
+\begin{align}
+  dPS_{(3)} = \frac{ 4^{\eps}m_H^{2-2\eps}dy_1 dy_2 dy_3 }{16 (4\pi)^{5/2-2\eps}\Gamma(d/2-1)\Gamma(d/2-1/2)}\delta(1 - y_1 - y_2 - y_3)
+\end{align}
+
+Prima di procedere utilizziamo la seguente identità della \(\Gamma\): \(\Gamma(z)\Gamma(z+1/2) = 2^{1-2z}\sqrt{\pi}\Gamma(2z)\). Segue che \(\Gamma(d/2-1)\Gamma(d/2-1/2) = 2^{1-2(d/2-1)}\sqrt{\pi}\Gamma(d-2) = 2^{-1} 4^\eps \sqrt{\pi} \Gamma(2-2\eps)\). Sostituendo, 
+
+\begin{align}
+  dPS_{(3)} = \frac{m_H^2 dy_1 dy_2 dy_3 (y_1 y_2 y_3)^{-\eps}\delta(1-y_1 - y_2 - y_3)}{ 128 \pi^3 \Gamma(2-2\eps)}\left(\frac{ 16\pi^2}{m^2_H}  \right)^{\eps}
+\end{align}
+
+Siamo pronti ad integrare il contributo reale alla larghezza di decadimento: 
+
+\begin{align}
+  d\Gamma_R &=  g^2 y^2_b N_c C_F m_H \left[  \frac{(d-2)(y_1 + y_2)^2 + 4y_3}{y_1 y_2} \right]\frac{dy_1 dy_2 dy_3 (y_1 y_2 y_3)^{\eps}\delta(1-y_1 - y_2 - y_3)}{256 \pi^3 \Gamma(2-2\eps)}\left(\frac{16 \pi^2}{m^4_H}  \right)^{\eps} \notag \\ 
+  &= \frac{\Gamma_0 \alpha_s C_F}{(4\pi)\Gamma(2-2\eps)}\left( \frac{4\pi\mu^2}{m^2_H} \right)^{2\eps}\left[  \frac{(d-2)(y_1 + y_2)^2 + 4y_3}{y_1 y_2} \right] dy_1 dy_2 dy_3 (y_1 y_2 y_3)^{\eps}\delta(1-y_1 - y_2 - y_3)
+\end{align}
+
+L'integrale da calcolare è dato quindi da 
+
+\begin{align}
+  \int dy_1 dy_2 dy_3 \delta(1 - \sum_i y_i)(y_1 y_2 y_3)^{-\eps} \left[  \frac{(d-2)(y_1 + y_2)^2 + 4y_3}{y_1 y_2} \right]
+\end{align}
+
+che è una somma di integrali del tipo 
+
+\begin{align}
+  \int dy_1 dy_2 dy_3 \delta(1 - \sum_i y_i) y_1^{a_1-1}y_2^{a_2-1}y_3^{a_3-1} = \frac{\Gamma(a_1)\Gamma(a_2)\Gamma(a_3)}{\Gamma(a_1 + a_2 + a_3)}
+\end{align}
+
+Applicando la formula si ottiene il seguente risultato: 
+
+\begin{align}
+   &\int dy_1 dy_2 dy_3 \delta(1 - \sum_i y_i)(y_1 y_2 y_3)^{-\eps} \left[  \frac{(d-2)(y_1 + y_2)^2 + 4y_3}{y_1 y_2} \right] = \notag \\ 
+   &= \frac{2}{\Gamma(3-3\eps)}\left[ (2-2\eps)\Gamma(1-\eps)(\Gamma(-\eps)\Gamma(2-\eps) + \Gamma^2(1-\eps)) +2(2-3\eps)\Gamma^2(-\eps)\Gamma(2-\eps)\right] \notag \\ 
+   &= \frac{8\Gamma^3(2-\eps)}{\eps^2\Gamma(3-3\eps)} 
+\end{align}
+
+Lo sviluppo di Laurent della funzione nella parentesi quadra comincia con \(\eps^{-2}\), come deve essere: viene dalla regione dove si sovrappongono limite soft e collineare. Espandiamo quindi la funzione fino all'ordine \(O(\eps^{0})\): 
+
+\begin{align}
+  \frac{8\Gamma^3(2-\eps)}{\eps^2\Gamma(3-3\eps)} = \frac{4}{\eps^2} + \frac{6}{\eps} + 21 - 2\pi^2
+\end{align}
+
+Otteniamo quindi la correzione reale alla larghezza totale di decadimento, 
+
+\begin{align}
+  \Gamma_R = \Gamma_0(H \to b\bar{b}) \left(\frac{\alpha_s C_F}{2\pi}\right)\left( \frac{16\pi^2 \mu^4}{m^4_H} \right)^\eps \frac{4\Gamma^3(2-\eps)}{\Gamma(3-3\eps)\Gamma(2-2\eps)}\left[\frac{1}{\eps^2}\right]
+\end{align}
+
+In effetti conviene di più fattorizzare rispetto a \(\Gamma_{0, (d)}\), data dall'eq. \ref{eq:ddimensionborndecay}. Per farlo basta usare \(\Gamma(2-\eps) = (1-\eps)\Gamma(1-\eps)\), ed otteniamo 
+
+\begin{align}
+  \label{eq:realcorrectionNLO}
+  \Gamma_R &= \Gamma_{0, (d)}(H \to b\bar{b}) \left(\frac{\alpha_s C_F}{2\pi}\right)\left( \frac{4\pi \mu^2}{m^2_H} \right)^\eps \frac{4\Gamma^2(2-\eps)(1-\eps)}{\Gamma(3-3\eps)}\left[\frac{1}{\eps^2}\right] \notag \\ 
+  &= \Gamma_{0, (d)}(H \to b\bar{b}) \left(\frac{\alpha_s C_F}{2\pi}\right)\left( \frac{4\pi \mu^2}{m^2_H} \right)^\eps \frac{\Gamma^2(2-\eps)}{\Gamma(2-3\eps)}\left[\frac{2}{\eps^2} + \frac{1}{\eps} + \frac{3}{2}\right]
+\end{align}
+
+%Espandendo infine con i pezzi che dipendevano da \(\eps\), si ottiene la seguente correzione: 
+
+%\begin{align}
+%  \Gamma_R (H \to b\bar{b g}) = \Gamma_0(H \to b \bar{b})\left( \frac{4\pi\mu^2}{m^2_H}\right)^{\eps}\frac{\alpha_s C_F}{2\pi}\frac{\Gamma(1-\eps)}{\Gamma(2-2\eps)}\left[ \frac{2}{\eps^2} + \frac{3+2L}{\eps} + \frac{21}{2} - \frac{7\pi^2}{6} +3L + L^2 \right]
+%\end{align}
+
+%dove abbiamo definito \(L = \log\left(\frac{4\pi\mu^2}{m^2_H} \right) - \gamma_E\)
+
+\section{(c) - Contributi virtuali}
+
+Per sommare i contributi virtuali, dobbiamo considerare il diagramma di correzione al vertice, fig \ref{fig:oneloopvertexcorrHbbarb}. Questo ha una divergenza UV logaritmica, e dovrà anche avere delle divergenze infrarosse, che dovranno cancellarsi con quelle di \(\Gamma_R\). 
+
+\begin{figure}
+  \caption{Correzione al vertice \(H \to b\bar{b}\) ad un loop in QCD}
+  \label{fig:oneloopvertexcorrHbbarb}
+  \begin{center}
+    \begin{tikzpicture}
+      \begin{feynman}
+        \vertex(a); 
+        \vertex [right = of a] (b); 
+        \vertex [above right = of b] (c); 
+        \vertex [below right = of b] (d); 
+        \vertex [right = of c] (e) {\(b (k_1)\)}; 
+        \vertex [right = of d] (f){\(\bar{b} (k_2)\)}; 
+        \diagram{
+          (a) -- [scalar, edge label = \(H(p)\)] (b); 
+          (f) -- [fermion] (d) -- [fermion, momentum = \(\ell - k_2\)] (b) -- [fermion, momentum = \(\ell + k_1\)] (c) --[fermion] (e); 
+          (c) -- [gluon, momentum = \(\ell\)] (d); 
+        }; 
+      \end{feynman}
+    \end{tikzpicture}
+  \end{center}
+\end{figure}
+
+L'ampiezza è data da 
+
+\begin{align}
+  i\mcM_V (H \to b\bar{b}) = \bar{u}(k_1)(-ig_s \gamma^\mu T^A_{ij}) \int \frac{d^d \ell}{(2\pi)^d} \left( \frac{i(\slashed{\ell} + \slashed{k_1})}{(\ell + k_1)^2} \right) \left( \frac{-i y_b}{\sqrt{2}} \right) \left( \frac{i (\slashed{\ell} - \slashed{k}_2)}{(\ell - k_2)^2} \right)(-ig_s \gamma^\nu T^A_{jk})\left(\frac{-ig_{\mu\nu}}{\ell^2}  \right)v(k_2)
+\end{align}
+
+semplificando, 
+
+\begin{align}
+  \frac{-g_s^2 y_b}{\sqrt{2}}C_F \delta_{ij} \bar{u}(k_1)\left[\int \frac{d^d\ell}{(2\pi)^d} \frac{\gamma^\mu (\slashed{\ell} + \slashed{k_1})(\slashed{\ell} - \slashed{k_2})\gamma_\mu}{\ell^2 (\ell + k_1)^2(\ell - k_2)^2}\right]v(k_2)
+\end{align}
+
+Ci concentriamo ora sull'integrale nelle parentesi quadre. Usando la formula per la contrazione di due gamma, ed introducendo 3 parametri di Feynman, otteniamo 
+
+\begin{align}
+  2\int dx dy \int \frac{d^d \ell}{(2\pi)^d} \frac{4(\ell+k_1)\cdot(\ell-k_2) + (d-4)\ell^2}{[(1-x-y)\ell^2 + x(\ell + k_1)^2 + y(\ell - k_2)^2]^3}
+\end{align}
+
+dove abbiamo usato anche l'equazione di Dirac sugli spinori. L'eq. si semplifica in 
+
+\begin{align}
+  2\int dx dy \int \frac{d^d \ell}{(2\pi)^d} \frac{4(\ell+k_1)\cdot(\ell-k_2) + (d-4)\ell^2}{[(\ell + xk_1 - yk_2)^2 - \Delta]^3}, \quad \Delta = -xym^2_H
+\end{align}
+
+Cambiando varibile di integrazione \(\ell \to \ell' = \ell + xk_1 - yk_2\) e semplificando, otteniamo 
+
+\begin{align}
+  &2\int dx dy \int \frac{d^d \ell'}{(2\pi)^d} \frac{4(\ell'+(1-x)k_1 +yk_2)\cdot(\ell'-xk_1 + (y-1)k_2) + (d-4)\ell^2}{[(\ell')^2 - \Delta]^3} \notag \\ 
+  &2\int dx dy \int \frac{d^d \ell'}{(2\pi)^d} \frac{4[(\ell')^2 + (1-x)(y-1)k_1\cdot k_2 -xy k_1\cdot k_2] + (d-4)((\ell')^2 - 2xyk_1 \cdot k_2)}{[(\ell')^2 - \Delta]^3} \notag \\ 
+  &2\int dx dy \int \frac{d^d \ell'}{(2\pi)^d} \frac{[4(x +y -1) -2dxy]k_1\cdot k_2 + d\ell^2}{[(\ell')^2 - \Delta]^3} \notag \\ 
+  &2\int dx dy dz \delta (1 - x - y -z)\int \frac{d^d \ell'}{(2\pi)^d} \frac{-(2z +dxy)m^2_H + d(\ell')^2}{[(\ell')^2 - \Delta]^3}
+\end{align}
+
+A questo punto faccio una rotazione di Wick, e gli integrali sul momento sono risolvibili con le formule del Peskin: 
+
+\begin{align}
+  &2i\int dx dy dz \delta (1 - x - y -z)\int \frac{d^d \ell'}{(2\pi)^d} \frac{(2z+dxy)m^2_H + d\ell^2}{[(\ell')^2 + \Delta]^3} \notag \\
+  &2i\int dx dy dz \delta (1 - x - y -z) \frac{1}{(4\pi)^{d/2} \Gamma(3)}\left[\frac{d^2}{2}\Gamma(2 - d/2)\Delta^{d/2-2} + (2z+dxy)m^2_H\Gamma(3-d/2)\Delta^{d/2-3}\right] \notag \\ 
+  &i \int dx dy dz \delta (1 - x - y -z)\frac{1}{(4\pi)^{d/2}}\left[\frac{(4-2\eps)^2}{2}\Gamma(\eps)\Delta^{-\eps} + (2z+dxy)m^2_H\Gamma(1+\eps)\Delta^{-1-\eps}\right]
+\end{align}
+
+Ricorda che \(\Delta = -xym^2_H\). Non resta che effettuare l'integrazione nei parametri di Feynman: 
+
+\begin{align}
+  &\frac{i\Gamma(\eps)}{(4\pi)^{d/2}}\int dx dy dz \delta (1 - x - y -z)(-m^2_H xy)^{-\eps}\left[\frac{(4-2\eps)^2}{2} - \eps \frac{2z + (4-2\eps)xy}{xy}\right] \notag \\ 
+  &\frac{i(-m_H^2)^{-\eps}\Gamma(\eps)}{(4\pi)^{d/2}}\int dx dy dz \delta (1 - x - y -z)(xy)^{-\eps}\left[\frac{(4-2\eps)^2}{2} - \eps \frac{2z}{xy} - \eps (4-2\eps)\right]
+\end{align}
+
+A questo punto gli integrali sono tutti nella forma che abbiamo già incontrato per il contributo reale: otteniamo 
+
+\begin{align}
+  \frac{i(-m_H^2)^{-\eps}\Gamma(\eps)}{(4\pi)^{2-\eps}}\left[ \frac{\Gamma^2(1-\eps)}{\Gamma(3-2\eps)}\left(\frac{(4-2\eps)^2}{2} - \eps(4-2\eps)\right) -2\eps\frac{\Gamma^2(-\eps)}{\Gamma(2-2\eps)}\right]
+\end{align}
+
+Questo termine, moltiplicato per \(g^2_s C_F\), fornisce \(\delta F_S\) all'ordine \(O(\alpha_s)\), se \(F_S = 1 + \delta F_S\) (con \(F_S\) il fattore di forma del vertice \(H \to b\bar{b}\)). 
+
+Per semplificare l'espressione sopra, usiamo un po' di proprietà delle \(\Gamma\): si ottiene 
+
+\begin{align}
+  \frac{i}{(4\pi)^2}\frac{\Gamma(\eps)\Gamma^2(1-\eps)}{\Gamma(2-2\eps)}\left[ \frac{4-2\eps}{2-2\eps}(2-2\eps) -\frac{2}{\eps} \right]
+\end{align}
+
+semplificando e usando \(\Gamma(2-2\eps) = (1-2\eps)\Gamma(1-2\eps)\), otteniamo 
+
+\begin{align}
+  &\frac{i}{(4\pi)^2}\frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left[\frac{4-2\eps}{\eps(1-2\eps)} -\frac{2}{\eps^2(1-2\eps)} \right] \notag \\ 
+  &\frac{i}{(4\pi)^2}\frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left[\frac{4-2\eps}{\eps}(1 + 2\eps) -\frac{2}{\eps^2}(1 + 2\eps + 4\eps^2) \right] \notag \\ 
+  &=\frac{i}{(4\pi)^2}\frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left[\frac{4}{\eps} +6 -\frac{2}{\eps^2} -\frac{4}{\eps} -8  \right] \notag \\ 
+  &=\frac{i}{(4\pi)^2}\frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left[-\frac{2}{\eps^2} - 2 \right]
+\end{align}
+
+Siamo quindi pronti a calcolare \(\Gamma_V\). Questa è data dalla interferenza tra il born e il diagramma con un loop. Esplicitamente, 
+
+\begin{align}
+  \Gamma_V(H \to b\bar{b}) = 2\text{Re}(\mcM_0 \mcM_V) PS_{2, (d)}
+\end{align}
+
+con 
+
+\begin{align}
+  i\mcM_V(H \to b\bar{b}) = -i\frac{g_s^2 y_b}{\sqrt{2}}\frac{C_F \delta_{ij}}{(4\pi)^2} \left(\frac{4\pi\mu^2}{-m_H^2}  \right)^{\eps} \frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left( -\frac{2}{\eps^2} - 2 \right)\bar{u}(k_1)v(k_2)
+\end{align}
+
+Dobbiamo prenderne l'interferenza con \(\mcM_0\) in \(d = 4-2\eps\) dimensioni, e poi integrare sullo spazio delle fasi in \(d\) dimensioni. 
+
+Si ottiene così facendo 
+
+\begin{align}
+  \mcM_0 \mcM_V PS_{(2), d} = \frac{\alpha_s y^2_b C_F N_c m_H}{(8\pi)(4\pi)}\left(\frac{4\pi\mu^2}{-m_H^2}  \right)^{2\eps} \frac{\Gamma(1+\eps)\Gamma^3(1-\eps)}{\Gamma(1-2\eps)\Gamma(2-2\eps)}\left( -\frac{2}{\eps^2} - 2 \right)
+\end{align}
+
+abbiamo omesso fino ad adesso la prescrizione di Feynman, che darebbe \(-m^2_H + i0\) al denominatore. Includendo questa, quando prendo la parte reale trovo 
+
+\begin{align}
+  \text{Re}\left(\frac{4\pi\mu^2}{-m_H^2 +i0}  \right)^{\eps} = \left(\frac{4\pi\mu^2}{m_H^2}  \right)^{\eps}\text{Re}(-1-i0)^{-\eps} = \left(\frac{4\pi\mu^2}{m_H^2}  \right)^{\eps}\cos(\pi\eps) = \left(\frac{4\pi\mu^2}{m_H^2}  \right)^{\eps}\left(1 - \frac{\pi^2\eps^2}{2}\right) 
+\end{align}
+
+e quindi infine 
+
+\begin{align}
+  \label{eq:virtualcorrectionNLO}
+  \Gamma_V = \Gamma_{0, (d)}(H \to b\bar{b})\left(\frac{\alpha_s}{2\pi}C_F\right) \left(\frac{4\pi\mu^2}{m_H^2}  \right)^{\eps} \frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left( -\frac{2}{\eps^2} - 2 + \pi^2\right)
+\end{align}
+
+\section{(d) - somma reale e virtuale, rinormalizzazione accoppiamento Yukawa}
+
+Dobbiamo quindi sommare i termini \(\Gamma_V, \Gamma_R\) dati dalle equazioni \ref{eq:virtualcorrectionNLO}, \ref{eq:realcorrectionNLO}. Una somma diretta da 
+
+\begin{align}
+  \Gamma_V + \Gamma_R = \Gamma_{0, (d)}(H \to b\bar{b})\left( \frac{\alpha_s C_F}{2\pi} \right)\left(\frac{4\pi\mu^2}{m_H^2}\right)^{\eps} \times \notag \\ 
+  \left[\frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left( -\frac{2}{\eps^2} - 2 + \pi^2\right) + \frac{\Gamma^3(2-\eps)}{\Gamma^2(2-2\eps)}\left( \frac{2}{\eps^2} + \frac{2}{\eps} + 2 \right) \right]
+\end{align}
+
+Cosa ci aspettiamo da questa somma? Che le divergenze di \(\Gamma_R\) scompaiano si cancellino con una parte delle divergenze di \(\Gamma_V\): le rimanenti, al massimo di ordine \(\eps^{-1}\) devono essere rimosse rinormalizzando l'accoppiamento Yukawa \(y_b\). 
+
+Immediatamente, le parti \(\propto \eps^{-2}\) si cancellano, siccome i coefficienti sono tutte funzioni del tipo \(1 + O(\eps)\). Non posso però ancora cancellarle perché possono generare pezzi \(O(\eps^{-1})\). Posso invece cancellare i due 2,  
+
+\begin{align}
+  \Gamma_V + \Gamma_R = \Gamma_0(H \to b\bar{b})\left( \frac{\alpha_s C_F}{4\pi} \right)\left(\frac{4\pi\mu^2}{m_H^2}\right)^{\eps} \times \notag \\ 
+  \left[\frac{\Gamma(1+\eps)\Gamma^2(1-\eps)}{\Gamma(1-2\eps)}\left(- \frac{2}{\eps^2} + \pi^2\right) + \left(\frac{4\pi\mu^2}{m_H^2}\right)^{\eps}\frac{\Gamma^3(2-\eps)}{\Gamma^2(2-2\eps)}\left(\frac{2}{\eps^2} + \frac{2}{\eps}\right) \right]
+\end{align}
+
+Più cose riesco a raccogliere a fattor comune meglio è. Inanzitutto scrivo \(\Gamma^2(2-\eps) = (2-\eps)^2\Gamma(1-\eps)\), e \(\Gamma(2-2\eps) = (2-2\eps)\Gamma(1-2\eps)\), e abbiamo 
+
+\begin{align}
+  \Gamma_V + \Gamma_R = \Gamma_0(H \to b\bar{b})\left( \frac{\alpha_s C_F}{4\pi} \right)\left(\frac{4\pi\mu^2}{m_H^2}\right)^{\eps}\frac{\Gamma^2(1-\eps)}{\Gamma(1-2\eps)} \times \notag \\ 
+  \left[\Gamma(1+\eps)\left(- \frac{2}{\eps^2} + \pi^2\right) + \left(\frac{4\pi\mu^2}{m_H^2}\right)^{\eps}\frac{\Gamma(2-\eps)}{\Gamma(2-2\eps)}\left(\frac{(1-\eps)^2}{1-2\eps} \right)\left(\frac{2}{\eps^2} + \frac{2}{\eps}\right) \right]
+\end{align}
+
+Poiché il fattore \(\frac{\Gamma^2(1-\eps)}{\Gamma(1-2\eps)} = 1 + O(\eps^2)\), e abbiamo appurato che la serie di Laurent dell'espressione nelle parentesi quadre parte da \(O(\eps^{-1})\), possiamo porla uguale ad 1 qui in avanti. 
+
+Il momento di espandere in \(\eps\) è arrivato: si ha, per cominciare 
+
+\begin{align}
+  \Gamma(1+\eps)\left(- \frac{2}{\eps^2} + \pi^2\right) = -\frac{2}{\eps^2} + \frac{2\gamma_E}{\eps} + \frac{5\pi^2}{6} - \gamma_E^2
+\end{align}
+
+continuando abbiamo: 
+
+\begin{align}
+  &\frac{(1-\eps)^2}{1-2\eps} = 1 + \eps^2 + \ldots, \notag \\ 
+  &\frac{(1-\eps)^2}{1-2\eps}\left(\frac{2}{\eps^2} + \frac{2}{\eps}\right) = \frac{2}{\eps^2} + \frac{2}{\eps} + 2, \notag \\ 
+  &\frac{\Gamma(2-\eps)}{\Gamma(2-2\eps)} = \frac{1-\eps}{1-2\eps} \frac{\Gamma(1-\eps)}{\Gamma(1-2\eps)} = (1+\eps + 2\eps^2)\frac{\Gamma(1-\eps)}{\Gamma(1-2\eps)} = \notag \\ 
+  &=(1+\eps + 2\eps^2)(1-\eps \gamma_E + \eps^2(\gamma_E^2/2 - \pi^2/4)) = 1 + \eps(1 - \gamma_E) + \eps^2 (1 - \gamma_E + \gamma_E^2/2 - \pi^2/4), \notag \\ 
+  &\frac{\Gamma(2-\eps)}{\Gamma(2-2\eps)}\left(\frac{2}{\eps^2} + \frac{2}{\eps} + 2\right) = \frac{2}{\eps^2} + \frac{4-2\gamma_E}{\eps} + \gamma_E^2 -4\gamma_E + 8 - \frac{\pi^2}{2}
+\end{align}
 
 
 \end{document}
